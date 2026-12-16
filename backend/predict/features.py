@@ -132,9 +132,20 @@ def signal_dataset(df: pd.DataFrame, h4: pd.DataFrame, cfg: dict, symbol: str, m
                    ) -> tuple[pd.DataFrame, pd.Series, pd.Series, list[dict]]:
     """Signals over history with TP1-before-stop labels. Uses the live strategy code."""
     X = feature_frame(df)
+    # Daily bars for the slow daily trend strategy, built from the same H1 data.
+    d1 = None
+    try:
+        s = df.copy()
+        s["time"] = pd.to_datetime(s["time"], utc=True)
+        d1 = (s.set_index("time").resample("1D", label="left", closed="left", origin="epoch")
+              .agg({"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"})
+              .dropna(subset=["open", "high", "low", "close"]).reset_index())
+        d1 = enrich(d1, cfg["indicators"])
+    except Exception:  # noqa: BLE001
+        d1 = None
     rows, labels, times, meta = [], [], [], []
     for i in range(min_history, len(df) - horizon, step):
-        for sig in detect_all(df, h4, i, cfg, symbol, market):
+        for sig in detect_all(df, h4, i, cfg, symbol, market, d1):
             label = label_signal_outcome(df, i, sig.direction, sig.entry, sig.stop, sig.tp1 or sig.entry,
                                          horizon)
             if label is None:

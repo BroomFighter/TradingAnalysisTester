@@ -43,6 +43,27 @@ higher of (level + 1 ATR) and (retest high + 0.25 ATR).
 Short mirror: close above the upper band with RSI ≥ 65, close back inside, stop above
 the two-candle high plus 0.5 ATR, target the middle band, minimum 1.2R.
 
+## D. Daily trend following (`detect_daily_trend`)
+
+Added after a review of published trend-following research. It trades only in the
+direction of the daily trend and holds winners with a trailing stop.
+
+1. Daily trend up: daily close above EMA200 and daily EMA50 above EMA200.
+   Daily trend down: daily close below EMA200 and daily EMA50 below EMA200.
+   The daily bar must have closed before the H1 signal bar closes.
+2. Fresh H1 breakout: a close above the previous 20-candle high (up trend) or below
+   the previous 20-candle low (down trend), while the prior candle was not beyond it.
+3. Stop: 2.5 ATR from entry (inside the 3 ATR spike cap).
+4. TP1 at 3R closes half and moves the stop to entry. TP2 at 8R. A 3 ATR trailing
+   stop runs the position; the trade stays one trade in statistics.
+
+## Paper account costs
+
+Paper fills use the per-symbol cost settings in `symbols.yaml`, the same as the
+backtester: commission on entry and exit, the full spread, and slippage on entry
+and exit. TP1 closes half and moves the stop to entry. The paper account still
+refuses WATCH ONLY and BLOCKED cards.
+
 ## Filters (all strategies)
 
 - No entry from 30 minutes before to 30 minutes after a high-impact event for the

@@ -20,6 +20,7 @@ STRATEGY_NAMES = {
     "A": "Trend pullback",
     "B": "Breakout and retest",
     "C": "Range reversion",
+    "D": "Daily trend following",
 }
 
 _NP_COLS = ("open", "high", "low", "close", "atr", "rsi", "adx",
@@ -480,12 +481,118 @@ def detect_range_reversion(h1: pd.DataFrame, h4: pd.DataFrame, i: int, cfg: dict
     return None
 
 
+def _daily_arrays(d1: pd.DataFrame) -> dict[str, Any]:
+    """Daily close times and trend state, cached for fast lookups. No look-ahead."""
+    cached = d1.attrs.get("_daily_np_v1")
+    if cached is not None:
+        return cached
+    times = pd.to_datetime(d1["time"], utc=True) + pd.Timedelta(days=1)
+    close = d1["close"].to_numpy(dtype=float)
+    ema50 = d1["ema50"].to_numpy(dtype=float) if "ema50" in d1 else np.full(len(d1), np.nan)
+    ema200 = d1["ema200"].to_numpy(dtype=float) if "ema200" in d1 else np.full(len(d1), np.nan)
+    state = np.full(len(d1), "UNKNOWN", dtype=object)
+    up = (close > ema200) & (ema50 > ema200)
+    down = (close < ema200) & (ema50 < ema200)
+    state[up] = "TREND UP"
+    state[down] = "TREND DOWN"
+    state[~(up | down)] = "NEUTRAL"
+    state[np.isnan(close) | np.isnan(ema50) | np.isnan(ema200)] = "UNKNOWN"
+    out = {"close_ns": times.astype("int64").to_numpy(), "state": state}
+    d1.attrs["_daily_np_v1"] = out
+    return out
+
+
+def _daily_state_asof(d1: pd.DataFrame | None, h1_close_ns: int) -> str:
+    if d1 is None or len(d1) == 0:
+        return "UNKNOWN"
+    a = _daily_arrays(d1)
+    idx = int(np.searchsorted(a["close_ns"], h1_close_ns, side="right")) - 1
+    if idx < 0:
+        return "UNKNOWN"
+    return str(a["state"][idx])
+
+
+def detect_daily_trend(h1: pd.DataFrame, h4: pd.DataFrame, i: int, cfg: dict,
+                       symbol: str, market: str, d1: pd.DataFrame | None = None) -> Signal | None:
+    """Slow trend following: trade only with the daily EMA50/EMA200 trend.
+
+    Entry is a fresh 20-candle H1 channel breakout in the daily trend direction.
+    The stop is wide (2.5 ATR) and a 3 ATR trailing stop lets winners run.
+    """
+    s = cfg["strategy"].get("daily_trend") or {}
+    if not bool(s.get("enabled", True)):
+        return None
+    look = int(s.get("entry_lookback", 20))
+    if i < max(look + 2, 210) or d1 is None or len(d1) < 201:
+        return None
+    a = _arrays(h1)
+    atr_v = float(a["atr"][i])
+    if not np.isfinite(atr_v) or atr_v <= 0:
+        return None
+    close_ns = int(a["time_ns"][i]) + 3_600_000_000_000
+    state = _daily_state_asof(d1, close_ns)
+    if state not in {"TREND UP", "TREND DOWN"}:
+        return None
+    h, l, c = a["high"], a["low"], a["close"]
+    high_prev = float(np.max(h[i - look:i]))
+    high_prev2 = float(np.max(h[i - look - 1:i - 1]))
+    low_prev = float(np.min(l[i - look:i]))
+    low_prev2 = float(np.min(l[i - look - 1:i - 1]))
+    close_t = pd.Timestamp(int(a["time_ns"][i]), tz="UTC")
+    h1_close = close_t + pd.Timedelta(hours=1)
+    stop_atr = float(s.get("stop_atr", 2.5))
+    direction = None
+    if state == "TREND UP" and c[i] > high_prev and c[i - 1] <= high_prev2:
+        direction = "BUY"
+    elif state == "TREND DOWN" and c[i] < low_prev and c[i - 1] >= low_prev2:
+        direction = "SHORT"
+    if direction is None:
+        return None
+    entry = float(c[i])
+    if direction == "BUY":
+        stop = entry - stop_atr * atr_v
+        risk = entry - stop
+        tp1 = entry + float(s.get("tp1_r", 3.0)) * risk
+        tp2 = entry + float(s.get("tp2_r", 8.0)) * risk
+        reasons = [
+            "Daily trend is up: daily close is above EMA200 and EMA50 is above EMA200.",
+            f"H1 closed above the previous {look}-candle high {high_prev:.5g} (fresh breakout).",
+            f"Stop is {stop_atr} ATR below entry; a 3 ATR trailing stop lets the winner run.",
+        ]
+    else:
+        stop = entry + stop_atr * atr_v
+        risk = stop - entry
+        tp1 = entry - float(s.get("tp1_r", 3.0)) * risk
+        tp2 = entry - float(s.get("tp2_r", 8.0)) * risk
+        reasons = [
+            "Daily trend is down: daily close is below EMA200 and EMA50 is below EMA200.",
+            f"H1 closed below the previous {look}-candle low {low_prev:.5g} (fresh breakout).",
+            f"Stop is {stop_atr} ATR above entry; a 3 ATR trailing stop lets the winner run.",
+        ]
+    inval = [
+        f"Stop at {stop:.5g} invalidates the idea.",
+        "Daily trend turns neutral or reverses against the trade.",
+    ]
+    return _base(dict(
+        symbol=symbol, market=market, direction=direction, strategy="D", timeframe="H1",
+        candle_time=close_t.to_pydatetime(), entry=entry, stop=stop, tp1=tp1, tp2=tp2,
+        atr=atr_v, reasons=reasons, invalidations=inval,
+        meta={"daily_state": state, "h4_state": state, "breakout_high": high_prev,
+              "breakout_low": low_prev},
+        expires_at=(h1_close + pd.Timedelta(hours=1)).to_pydatetime(),
+        created_at=h1_close.to_pydatetime(),
+    ))
+
+
 def detect_all(h1: pd.DataFrame, h4: pd.DataFrame, i: int, cfg: dict,
-               symbol: str, market: str) -> list[Signal]:
+               symbol: str, market: str, d1: pd.DataFrame | None = None) -> list[Signal]:
     _h4_cache(h4)
     out = []
     for fn in (detect_trend_pullback, detect_breakout_retest, detect_range_reversion):
         sig = fn(h1, h4, i, cfg, symbol, market)
         if sig is not None:
             out.append(sig)
+    sig = detect_daily_trend(h1, h4, i, cfg, symbol, market, d1)
+    if sig is not None:
+        out.append(sig)
     return out

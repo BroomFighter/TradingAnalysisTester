@@ -157,6 +157,7 @@ export default function Backtest({
               <option value="A">A · Trend pullback (study)</option>
               <option value="B">B · Breakout and retest (study)</option>
               <option value="C">C · Range reversion (study)</option>
+              <option value="D">D · Daily trend following (study)</option>
             </select>
             <select value={limit} onChange={(e) => setLimit(Number(e.target.value))}
                     title="Gate runs always use the longest stored H1. This limit applies to study runs only.">

@@ -55,7 +55,7 @@ class _Bar:
 SIZERS = {"risk_pct", "fixed_lots"}
 ENTRY_ORDERS = {"market", "limit", "stop"}
 COMMISSION_MODES = {"per_lot", "percent", "fixed"}
-STRATEGIES = {"ALL", "A", "B", "C", "AB"}
+STRATEGIES = {"ALL", "A", "B", "C", "D", "AB"}
 
 
 def resolve_options(raw: dict | None, cfg: AppConfig, profile: FirmProfile,
@@ -313,6 +313,10 @@ class Backtester:
         else:
             h4 = enrich_cached(h4_raw, self.cfg.indicators)
         h1, h4 = add_market_states(h1, h4)
+        # Daily bars for the slow daily trend strategy. Built from the same H1
+        # series so the backtest and live views use the same rule.
+        d1 = self._resample(h1_raw, "1D")
+        d1 = enrich_cached(d1, self.cfg.indicators)
         # Cache the H4 close times and states so the per-bar state lookup is a
         # binary search, not a full scan of the H4 frame on every signal check.
         h4_close_ns = (pd.to_datetime(h4["time"], utc=True)
@@ -352,7 +356,7 @@ class Backtester:
                 elif i >= pending["placed_idx"] + int(self.options["entry_expiry"]) - 1:
                     pending = None
             if position is None and pending is None:
-                sigs = detect_all(h1, h4, i, self._strategy_cfg, self.spec.name, self.spec.market)
+                sigs = detect_all(h1, h4, i, self._strategy_cfg, self.spec.name, self.spec.market, d1)
                 if self.strategy != "ALL":
                     allowed = set(self.strategy)
                     sigs = [sig for sig in sigs if sig.strategy in allowed]
@@ -592,6 +596,10 @@ class Backtester:
         rate = self._rate_at(when) if self.spec.tick_value_mode == "cross" else None
         tp1 = entry + (sig.tp1 - sig.entry) if sig.tp1 is not None else None
         tp2 = entry + (sig.tp2 - sig.entry) if sig.tp2 is not None else None
+        trail = float(self.options["trail_atr"])
+        if sig.strategy == "D":
+            d_cfg = (self._strategy_cfg.get("strategy") or {}).get("daily_trend") or {}
+            trail = max(trail, float(d_cfg.get("trail_atr", 3.0) or 0.0))
         return {
             "direction": sig.direction, "entry": entry, "stop": stop, "tp1": tp1, "tp2": tp2,
             "entry_time": when, "lots": float(lots),
@@ -600,7 +608,7 @@ class Backtester:
             "tp1_done": False, "runner": float(lots), "initial_lots": float(lots),
             "entry_fees": self._fee(float(lots), entry, rate), "spread": spread,
             "entry_slippage": slip, "atr": float(sig.atr),
-            "trail_atr": float(self.options["trail_atr"]), "extreme": float(entry),
+            "trail_atr": trail, "extreme": float(entry),
             "single_target": sig.strategy == "C" or tp2 is None,
             "partial_pnl": 0.0, "partial_commission": 0.0, "partial_spread_cost": 0.0,
             "partial_reason": "",

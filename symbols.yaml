@@ -220,7 +220,7 @@ symbols:
     mt5: XAUUSD
     twelvedata: XAU/USD
     yahoo: "GC=F"
-    spread_ticks: 20
+    spread_ticks: 70
     slippage_ticks: 2
     commission_mode: per_lot
     commission_value: 3.5
@@ -242,7 +242,7 @@ symbols:
     mt5: XAGUSD
     twelvedata: XAG/USD
     yahoo: "SI=F"
-    spread_ticks: 20
+    spread_ticks: 35
     slippage_ticks: 2
     commission_mode: per_lot
     commission_value: 3.5
@@ -308,7 +308,7 @@ symbols:
     mt5: NAS100
     twelvedata: NDX
     yahoo: "^NDX"
-    spread_ticks: 10
+    spread_ticks: 18
     slippage_ticks: 2
     commission_mode: per_lot
     commission_value: 0.0
@@ -353,7 +353,7 @@ symbols:
     mt5: GER40
     twelvedata: DAX
     yahoo: "^GDAXI"
-    spread_ticks: 10
+    spread_ticks: 15
     slippage_ticks: 2
     commission_mode: per_lot
     commission_value: 0.0
@@ -376,7 +376,7 @@ symbols:
     coinbase: BTC-USD
     kraken: XBTUSD
     yahoo: "BTC-USD"
-    spread_ticks: 100
+    spread_ticks: 1500
     slippage_ticks: 2
     commission_mode: percent
     commission_value: 0.1
@@ -464,7 +464,7 @@ symbols:
     coinbase: XRP-USD
     kraken: XRPUSD
     yahoo: "XRP-USD"
-    spread_ticks: 2
+    spread_ticks: 5
     slippage_ticks: 2
     commission_mode: percent
     commission_value: 0.1

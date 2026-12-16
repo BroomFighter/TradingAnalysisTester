@@ -16,6 +16,10 @@ VARIANTS: list[dict] = [
         "strategy": "ALL", "options": {}, "overrides": {},
     },
     {
+        "key": "only_d", "name": "D only: daily trend following",
+        "strategy": "D", "options": {}, "overrides": {},
+    },
+    {
         "key": "no_c", "name": "Drop range reversion (A + B only)",
         "strategy": "AB", "options": {}, "overrides": {},
     },
@@ -47,6 +51,11 @@ VARIANTS: list[dict] = [
         "key": "b_h4_trend", "name": "ALL + B needs H4 trend in the breakout direction",
         "strategy": "ALL", "options": {},
         "overrides": {"breakout_retest": {"require_h4_trend": True}},
+    },
+    {
+        "key": "only_abc", "name": "A + B + C only (daily trend off)",
+        "strategy": "ALL", "options": {},
+        "overrides": {"daily_trend": {"enabled": False}},
     },
 ]
 

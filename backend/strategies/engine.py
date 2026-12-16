@@ -124,7 +124,7 @@ def scan_frames(
     zones = support_resistance(h1.iloc[: i + 1], atr_v, float(cfg["indicators"]["sr_cluster_atr"]))
     daily = d1 if d1 is not None and len(d1) > 0 else h4
     day_bias = bias(daily).get("bias", "Unknown")
-    signals = detect_all(h1, h4, i, cfg, symbol, market)
+    signals = detect_all(h1, h4, i, cfg, symbol, market, d1 if d1 is not None and len(d1) else None)
     for sig in signals:
         score_signal(sig, h1, i, day_bias, zones, cfg, sig.created_at or sig.candle_time)
         apply_filters(

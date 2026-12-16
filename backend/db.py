@@ -109,7 +109,14 @@ class Database:
             self.conn.execute(
                 "ALTER TABLE paper_trades ADD COLUMN venue TEXT NOT NULL DEFAULT 'propdesk'")
         if "notes" not in cols:
-            self.conn.execute("ALTER TABLE paper_trades ADD COLUMN notes TEXT")
+            self.conn.execute(
+                "ALTER TABLE paper_trades ADD COLUMN notes TEXT")
+        if "initial_lots" not in cols:
+            self.conn.execute(
+                "ALTER TABLE paper_trades ADD COLUMN initial_lots REAL")
+        if "partial_pnl" not in cols:
+            self.conn.execute(
+                "ALTER TABLE paper_trades ADD COLUMN partial_pnl REAL DEFAULT 0")
         journal_cols = {row["name"] for row in self.conn.execute("PRAGMA table_info(journal)")}
         if "venue" not in journal_cols:
             self.conn.execute("ALTER TABLE journal ADD COLUMN venue TEXT DEFAULT 'propdesk'")

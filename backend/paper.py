@@ -74,6 +74,49 @@ class PaperAccount:
     def _factor(self, spec, price: float) -> float:
         return float(conversion_factor(spec, price, self._rate_for(spec, price)))
 
+    def _fee_per_lot(self, spec, price: float, rate: float | None) -> float:
+        """Commission for one lot on one side, using the symbol cost settings."""
+        mode = getattr(spec, "commission_mode", "per_lot") or "per_lot"
+        value = getattr(spec, "commission_value", None)
+        if value is None:
+            value = self.profile.commission_for(spec.market)
+        value = float(value)
+        if mode == "per_lot":
+            return value
+        if mode == "percent":
+            factor = float(conversion_factor(spec, price, rate))
+            return value / 100.0 * price * spec.contract_size * factor
+        return value
+
+    def _leg_net(self, t: dict, spec, price: float, lots: float, initial_lots: float) -> tuple[float, float]:
+        """Gross P&L and all costs for one leg, using mid-to-mid prices.
+
+        Costs: commission on entry and exit, the full bid-ask spread, and
+        slippage on entry and exit. The same assumptions as the backtester.
+        """
+        entry = float(t["entry"])
+        factor = self._factor(spec, price)
+        unit = lots * spec.contract_size * factor
+        if t["direction"] == "BUY":
+            gross = (price - entry) * unit
+        else:
+            gross = (entry - price) * unit
+        entry_rate = self._rate_for(spec, entry)
+        exit_rate = self._rate_for(spec, price)
+        mode = getattr(spec, "commission_mode", "per_lot") or "per_lot"
+        if mode == "fixed":
+            fee_value = float(spec.commission_value if spec.commission_value is not None
+                              else self.profile.commission_for(spec.market))
+            share = lots / initial_lots if initial_lots else 1.0
+            commission = fee_value * share * 2
+        else:
+            commission = (self._fee_per_lot(spec, entry, entry_rate) * lots
+                          + self._fee_per_lot(spec, price, exit_rate) * lots)
+        spread_cost = spec.spread_ticks * spec.tick_size * unit
+        slip_cost = 2 * spec.slippage_ticks * spec.tick_size * unit
+        total_cost = commission + spread_cost + slip_cost
+        return gross - total_cost, total_cost
+
     def equity(self) -> float:
         row = self.db.one("SELECT balance FROM account WHERE id=1")
         balance = float(row["balance"]) if row else self.initial
@@ -175,10 +218,10 @@ class PaperAccount:
             return {"ok": False, "error": f"{symbol} already has an open paper trade"}
 
         rate = self._rate_for(spec, entry)
+        fee_per_lot = self._fee_per_lot(spec, entry, rate)
+        slippage_ticks = int(getattr(spec, "slippage_ticks", self.cfg.backtest["slippage_ticks"]))
         size = position_size(spec, risk_cash, entry, stop,
-                             self.profile.commission_for(spec.market),
-                             int(self.cfg.backtest["slippage_ticks"]),
-                             rate=rate)
+                             fee_per_lot, slippage_ticks, rate=rate)
         if lots is not None:
             chosen = float(lots)
             if chosen <= 0:
@@ -191,9 +234,7 @@ class PaperAccount:
             from decimal import Decimal
 
             lpl = loss_per_lot(spec, abs(entry - stop), entry,
-                               self.profile.commission_for(spec.market),
-                               int(self.cfg.backtest["slippage_ticks"]),
-                               rate=rate)
+                               fee_per_lot, slippage_ticks, rate=rate)
             actual_risk = float(Decimal(str(chosen)) * lpl)
             if actual_risk > risk_cash * 1.01:
                 return {"ok": False,
@@ -212,17 +253,24 @@ class PaperAccount:
 
         cur = self.db.execute(
             """INSERT INTO paper_trades
-               (signal_id, symbol, direction, strategy, lots, entry, stop, tp1, tp2,
-                opened_at, status, profile, risk_cash, venue, notes)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+               (signal_id, symbol, direction, strategy, lots, initial_lots, entry, stop, tp1, tp2,
+                opened_at, status, profile, risk_cash, venue, notes, partial_pnl)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (signal_payload.get("id"), symbol, direction,
-             signal_payload["strategy"], chosen, entry, stop, tp1, tp2,
+             signal_payload["strategy"], chosen, chosen, entry, stop, tp1, tp2,
              now_utc().isoformat(), "OPEN", self.profile.key, size_cash, venue,
-             f"Signal entry {planned_entry}"),
+             (f"Signal entry {planned_entry}. Costs on paper: spread {spec.spread_ticks} ticks, "
+              f"slippage {slippage_ticks} ticks per side, commission "
+              f"{spec.commission_value} {spec.commission_mode} per side."),
+             0.0),
         )
         return {"ok": True, "trade_id": cur.lastrowid, "lots": chosen,
                 "risk_cash": size_cash, "venue": venue, "entry": entry,
-                "chase_used": round(abs(entry - planned_entry), 6), "risk": gate}
+                "chase_used": round(abs(entry - planned_entry), 6), "risk": gate,
+                "costs": {"spread_ticks": spec.spread_ticks,
+                          "slippage_ticks": slippage_ticks,
+                          "commission_mode": spec.commission_mode,
+                          "commission_value": spec.commission_value}}
 
     def update_prices(self, quotes: dict[str, float]) -> list[dict]:
         """Fill paper trades when live price touches stop or targets."""
@@ -240,29 +288,46 @@ class PaperAccount:
             elif tp2_hit:
                 closed.append(self._close_trade(t, t["tp2"], "TP2"))
             elif tp1_hit and not t["tp1_done"]:
-                self.db.execute(
-                    "UPDATE paper_trades SET tp1_done=1, stop=? WHERE id=?", (t["entry"], t["id"]))
+                spec = self.cfg.symbol(t["symbol"])
+                initial = float(t.get("initial_lots") or t["lots"])
+                if t["tp2"] is None:
+                    closed.append(self._close_trade(t, t["tp1"], "Target (single target)"))
+                else:
+                    half = initial / 2.0
+                    net, _cost = self._leg_net(t, spec, float(t["tp1"]), half, initial)
+                    runner = initial - half
+                    self.db.execute(
+                        "UPDATE paper_trades SET tp1_done=1, stop=?, lots=?, partial_pnl=? WHERE id=?",
+                        (t["entry"], runner, net, t["id"]),
+                    )
+                    self.db.execute("UPDATE account SET balance = balance + ?, "
+                                    "equity = equity + ? WHERE id=1", (net, net))
+                    t["tp1_done"] = 1
+                    t["stop"] = t["entry"]
+                    t["lots"] = runner
+                    t["partial_pnl"] = net
         return closed
 
     def _close_trade(self, t: dict, price: float, reason: str) -> dict:
         spec = self.cfg.symbol(t["symbol"])
-        factor = self._factor(spec, price)
-        if t["direction"] == "BUY":
-            pnl = (price - t["entry"]) * t["lots"] * spec.contract_size * factor
-        else:
-            pnl = (t["entry"] - price) * t["lots"] * spec.contract_size * factor
-        pnl -= self.profile.commission_for(spec.market) * t["lots"]
+        initial = float(t.get("initial_lots") or t["lots"])
+        partial = float(t.get("partial_pnl") or 0.0)
+        runner_pnl, _cost = self._leg_net(t, spec, float(price), float(t["lots"]), initial)
+        total_pnl = partial + runner_pnl
         risk = float(t["risk_cash"] or 0)
-        r = pnl / risk if risk else 0.0
+        r = total_pnl / risk if risk else 0.0
         self.db.execute(
-            "UPDATE paper_trades SET status='CLOSED', closed_at=?, exit_price=?, pnl=?, r_multiple=? WHERE id=?",
-            (now_utc().isoformat(), price, pnl, r, t["id"]),
+            "UPDATE paper_trades SET status='CLOSED', closed_at=?, exit_price=?, pnl=?, "
+            "r_multiple=?, tp1_done=? WHERE id=?",
+            (now_utc().isoformat(), price, total_pnl, r, t.get("tp1_done", 0), t["id"]),
         )
-        self.db.execute("UPDATE account SET balance = balance + ? WHERE id=1", (pnl,))
+        # The TP1 partial was already added to the balance when it closed.
+        self.db.execute("UPDATE account SET balance = balance + ? WHERE id=1", (runner_pnl,))
         row = self.db.one("SELECT * FROM account WHERE id=1")
         self.db.execute("UPDATE account SET equity=? WHERE id=1", (row["balance"],))
         return {"trade_id": t["id"], "symbol": t["symbol"], "exit": price,
-                "reason": reason, "pnl": round(pnl, 2), "r": round(r, 3)}
+                "reason": reason, "pnl": round(total_pnl, 2), "r": round(r, 3),
+                "partial_pnl": round(partial, 2), "runner_pnl": round(runner_pnl, 2)}
 
     def manual_close(self, trade_id: int, price: float) -> dict | None:
         t = self.db.one("SELECT * FROM paper_trades WHERE id=? AND status='OPEN'", (trade_id,))

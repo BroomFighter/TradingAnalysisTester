@@ -335,7 +335,7 @@ class Services:
         from backend.strategies.core import STRATEGY_NAMES
 
         rows = []
-        for key in ("A", "B", "C"):
+        for key in ("A", "B", "C", "D"):
             out = self.run_backtest(symbol, key, profile_key, limit)
             oos = out.get("out_of_sample", {})
             rows.append({

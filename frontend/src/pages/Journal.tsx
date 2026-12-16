@@ -59,6 +59,7 @@ export default function Journal() {
             <option value="A">A · Trend pullback</option>
             <option value="B">B · Breakout and retest</option>
             <option value="C">C · Range reversion</option>
+            <option value="D">D · Daily trend following</option>
           </select>
           <input value={form.result_r} onChange={(e) => setForm({ ...form, result_r: e.target.value })} placeholder="Result in R" />
           <label className="inline">

@@ -236,6 +236,29 @@ def test_dukascopy_decoder_and_mapping():
     assert CFG.symbol("BTC").dukascopy is None
 
 
+def test_paper_costs_charge_spread_slippage_and_commission(tmp_path):
+    """Paper fills use symbol costs on both sides, same as the backtester."""
+    from backend.db import Database
+    from backend.paper import PaperAccount
+
+    db = Database(tmp_path / "paper.sqlite3")
+    paper = PaperAccount(CFG, db, PROFILE, 100_000.0)
+    payload = {
+        "id": None, "symbol": "EURUSD", "direction": "BUY", "strategy": "A",
+        "status": "ACTIONABLE", "entry": 1.1000, "stop": 1.0950, "tp1": 1.1050,
+        "tp2": 1.1100, "atr": 0.0020,
+    }
+    res = paper.open_from_signal(payload, lots=1.0)
+    assert res["ok"], res
+    closed = paper.manual_close(res["trade_id"], 1.1000)
+    spec = CFG.symbol("EURUSD")
+    expected = (2 * spec.commission_value
+                + spec.spread_ticks * spec.tick_size * spec.contract_size
+                + 2 * spec.slippage_ticks * spec.tick_size * spec.contract_size)
+    assert closed["pnl"] == pytest.approx(-expected, abs=0.05)
+    assert closed["pnl"] < 0, "a flat trade must still lose the round-trip costs"
+
+
 def test_today_page_logic_and_plain_helpers():
     from backend.today import build_today
     from backend.validation import verdict_for
