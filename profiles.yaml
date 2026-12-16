@@ -1,0 +1,51 @@
+# Prop firm rule profiles. Every profile is editable.
+# Verify the numbers on the firm's own page before you pay.
+firms:
+  ftmo_2step:
+    display_name: FTMO 2-Step
+    source_url: https://ftmo.com/en/trading-objectives
+    verified_on: "2026-12-14"
+    profit_target_pct: [10.0, 5.0]
+    daily_loss_pct: 5.0
+    max_loss_pct: 10.0
+    max_loss_type: static            # static | eod_trailing | intraday_trailing
+    reset_timezone: Europe/Prague
+    min_trading_days_per_phase: 4
+    consistency_pct: null
+    news_window_minutes: 30
+    weekend_holding: true
+    leverage: 100
+    commission_per_lot: 7.0
+    notes: Two phases with a 10% then 5% target. Daily loss and max loss are fixed amounts off the initial balance.
+  ftmo_1step:
+    display_name: FTMO 1-Step
+    source_url: https://ftmo.com/en/trading-objectives
+    verified_on: "2026-12-14"
+    profit_target_pct: [10.0]
+    daily_loss_pct: 3.0
+    max_loss_pct: 10.0
+    max_loss_type: eod_trailing
+    reset_timezone: Europe/Prague
+    min_trading_days_per_phase: 0
+    consistency_pct: 50.0
+    news_window_minutes: 30
+    weekend_holding: true
+    leverage: 100
+    commission_per_lot: 7.0
+    notes: One phase. The max-loss limit trails the highest end-of-day balance and never moves down.
+  custom:
+    display_name: Custom firm
+    source_url: ""
+    verified_on: ""
+    profit_target_pct: [10.0]
+    daily_loss_pct: 5.0
+    max_loss_pct: 10.0
+    max_loss_type: static
+    reset_timezone: Europe/Prague
+    min_trading_days_per_phase: 0
+    consistency_pct: null
+    news_window_minutes: 30
+    weekend_holding: true
+    leverage: 100
+    commission_per_lot: 0.0
+    notes: Edit every field to match your firm.

@@ -1,0 +1,188 @@
+{
+  "EURUSD": {
+    "trades": 59,
+    "expectancy": 0.2858,
+    "pf": 0.815,
+    "validation": "WATCH ONLY"
+  },
+  "GBPUSD": {
+    "trades": 72,
+    "expectancy": 0.4259,
+    "pf": 1.05,
+    "validation": "WATCH ONLY"
+  },
+  "USDJPY": {
+    "trades": 55,
+    "expectancy": 36.8215,
+    "pf": 0.757,
+    "validation": "WATCH ONLY"
+  },
+  "AUDUSD": {
+    "trades": 59,
+    "expectancy": 0.0907,
+    "pf": 0.589,
+    "validation": "WATCH ONLY"
+  },
+  "USDCAD": {
+    "trades": 62,
+    "expectancy": 0.5392,
+    "pf": 1.244,
+    "validation": "WATCH ONLY"
+  },
+  "USDCHF": {
+    "trades": 84,
+    "expectancy": 0.3511,
+    "pf": 1.06,
+    "validation": "WATCH ONLY"
+  },
+  "NZDUSD": {
+    "trades": 80,
+    "expectancy": 0.3853,
+    "pf": 1.021,
+    "validation": "WATCH ONLY"
+  },
+  "EURJPY": {
+    "trades": 56,
+    "expectancy": 63.4657,
+    "pf": 0.919,
+    "validation": "WATCH ONLY"
+  },
+  "GBPJPY": {
+    "trades": 81,
+    "expectancy": 57.1122,
+    "pf": 0.836,
+    "validation": "WATCH ONLY"
+  },
+  "XAUUSD": {
+    "trades": 80,
+    "expectancy": 0.5809,
+    "pf": 1.264,
+    "validation": "WATCH ONLY"
+  },
+  "XAGUSD": {
+    "trades": 71,
+    "expectancy": 0.4621,
+    "pf": 1.125,
+    "validation": "WATCH ONLY"
+  },
+  "USOIL": {
+    "trades": 76,
+    "expectancy": 0.1999,
+    "pf": 0.712,
+    "validation": "WATCH ONLY"
+  },
+  "US30": {
+    "trades": 69,
+    "expectancy": 0.1802,
+    "pf": 0.704,
+    "validation": "WATCH ONLY"
+  },
+  "NAS100": {
+    "trades": 106,
+    "expectancy": 0.4865,
+    "pf": 1.068,
+    "validation": "WATCH ONLY"
+  },
+  "SPX500": {
+    "trades": 91,
+    "expectancy": 0.1293,
+    "pf": 0.676,
+    "validation": "WATCH ONLY"
+  },
+  "GER40": {
+    "trades": 60,
+    "expectancy": 0.0711,
+    "pf": 0.565,
+    "validation": "WATCH ONLY"
+  },
+  "BTC": {
+    "trades": 62,
+    "expectancy": 0.5151,
+    "pf": 1.254,
+    "validation": "WATCH ONLY"
+  },
+  "ETH": {
+    "trades": 48,
+    "expectancy": 0.5772,
+    "pf": 1.501,
+    "validation": "WATCH ONLY"
+  },
+  "SOL": {
+    "trades": 71,
+    "expectancy": -0.6094,
+    "pf": 0.051,
+    "validation": "WATCH ONLY"
+  },
+  "BNB": {
+    "trades": 75,
+    "expectancy": -0.218,
+    "pf": 0.314,
+    "validation": "WATCH ONLY"
+  },
+  "XRP": {
+    "trades": 79,
+    "expectancy": -0.9935,
+    "pf": 0.0,
+    "validation": "WATCH ONLY"
+  },
+  "AAPL": {
+    "trades": 62,
+    "expectancy": -0.4662,
+    "pf": 0.105,
+    "validation": "WATCH ONLY"
+  },
+  "MSFT": {
+    "trades": 85,
+    "expectancy": -0.4236,
+    "pf": 0.171,
+    "validation": "WATCH ONLY"
+  },
+  "NVDA": {
+    "trades": 58,
+    "expectancy": -0.3029,
+    "pf": 0.217,
+    "validation": "WATCH ONLY"
+  },
+  "AMZN": {
+    "trades": 48,
+    "expectancy": -0.672,
+    "pf": 0.029,
+    "validation": "WATCH ONLY"
+  },
+  "GOOGL": {
+    "trades": 68,
+    "expectancy": -0.3999,
+    "pf": 0.154,
+    "validation": "WATCH ONLY"
+  },
+  "META": {
+    "trades": 55,
+    "expectancy": -0.57,
+    "pf": 0.089,
+    "validation": "WATCH ONLY"
+  },
+  "TSLA": {
+    "trades": 57,
+    "expectancy": -0.1687,
+    "pf": 0.354,
+    "validation": "WATCH ONLY"
+  },
+  "AMD": {
+    "trades": 86,
+    "expectancy": -0.1702,
+    "pf": 0.365,
+    "validation": "WATCH ONLY"
+  },
+  "SPY": {
+    "trades": 75,
+    "expectancy": -0.4218,
+    "pf": 0.151,
+    "validation": "WATCH ONLY"
+  },
+  "QQQ": {
+    "trades": 111,
+    "expectancy": -0.3037,
+    "pf": 0.231,
+    "validation": "WATCH ONLY"
+  }
+}

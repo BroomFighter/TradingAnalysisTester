@@ -1,0 +1,107 @@
+# PropDesk configuration. All strategy and risk numbers live here.
+app:
+  host: 127.0.0.1
+  port: 8000
+  display_timezone: Asia/Dubai
+  briefing_time: "08:00"
+  data_dir: data
+
+timeframes: [M5, M15, H1, H4, D1]
+
+indicators:
+  ema_periods: [20, 50, 200]
+  rsi_period: 14
+  macd: [12, 26, 9]
+  atr_period: 14
+  adx_period: 14
+  bb_period: 20
+  bb_std: 2.0
+  swing_wing: 2
+  sr_cluster_atr: 0.5
+  vol_high_mult: 1.5
+  vol_low_mult: 0.7
+  vol_median_len: 100
+
+risk:
+  risk_pct_per_trade: 0.5          # % of initial balance
+  max_total_open_risk_pct: 1.5     # % of initial balance
+  max_correlated_open_risk_pct: 1.0
+  daily_stop_fraction_of_firm_limit: 0.5
+  max_consecutive_losses_per_day: 3
+  max_trades_per_day: 5
+  safety_buffer_pct: 1.0           # % of initial balance
+  low_headroom_pct: 5.0
+  low_headroom_risk_multiplier: 0.5
+
+strategy:
+  trend_pullback:
+    pullback_lookback: 6
+    rsi_pullback: 45
+    trigger_rsi: 50
+    stop_atr_buffer: 0.5
+    tp1_r: 1.5
+    tp2_r: 3.0
+    min_adx: 0        # 0 = off; research option to require more trend strength
+  breakout_retest:
+    level_lookback: 20
+    breakout_atr: 0.25
+    retest_window: 8
+    retest_tol_atr: 0.25
+    cancel_atr: 0.25
+    stop_level_atr: 1.0
+    stop_retest_buffer_atr: 0.25
+    tp1_r: 1.5
+    tp2_r: 3.0
+    min_adx: 0        # 0 = off; research option to require more trend strength
+    require_h4_trend: false   # false = H4 must only not oppose the breakout
+  range_reversion:
+    rsi_low: 35
+    rsi_high: 65
+    stop_atr_buffer: 0.5
+    min_reward_r: 1.2
+  filters:
+    news_window_minutes: 30
+    max_spread_pct_of_stop: 10.0
+    min_zone_distance_r: 1.5
+    max_chase_atr: 0.25
+    expire_candles: 1
+    session_only: true
+  score:
+    htf_alignment: 30
+    market_state: 20
+    level_quality: 20
+    momentum: 15
+    session_liquidity: 15
+
+backtest:
+  in_sample_fraction: 0.7
+  commission_per_lot: 7.0
+  slippage_ticks: 1
+  default_spread_ticks: 2
+  monte_carlo_runs: 10000
+  mc_risk_levels: [0.25, 0.5, 1.0]
+  bootstrap_resamples: 5000
+  max_crypto_candles: 200000
+
+predict:
+  dir_k_4h: 1.0
+  dir_k_24h: 2.0
+  horizon_h1_candles: 48
+  lockaway_months: 12
+  min_validated_trades: 100
+  min_profit_factor: 1.2
+  probability_edge_margin: 0.05
+  retrain_days: 7
+  live_check_last_n: 100
+
+x:
+  enabled: false
+  monthly_budget_usd: 25.0
+  post_cost_usd: 0.005
+  daily_max_posts: 165
+  min_months_before_usable: 6
+
+alerts:
+  telegram_enabled: false
+  discord_enabled: false
+  sound_enabled: true

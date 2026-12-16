@@ -1,0 +1,13 @@
+# X (Twitter) sources. Paid and optional. Use the official API only.
+# Accounts must be numeric user IDs for the "users posts" endpoint.
+accounts:
+  - {id: "1517939146527805440", label: European Central Bank}
+  - {id: "47162683", label: US Federal Reserve}
+  - {id: "309142811", label: Bank of England}
+  - {id: "22101939", label: US Bureau of Labor Statistics}
+  - {id: "1546812828", label: Bank for International Settlements}
+cashtag_searches:
+  enabled: true
+  query_template: "(${cashtag}) -is:retweet lang:en"
+  max_results: 50
+  only_for_live_signals: true

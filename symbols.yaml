@@ -1,0 +1,682 @@
+# Watchlist and instrument specifications.
+# tick_value_mode:
+#   base  = contract_size * tick_size in account currency (FX majors, metals, indices, crypto, stocks)
+#   quote = contract_size * tick_size / price (USD-quoted JPY pairs)
+# Add any symbol your feeds support. `priority`: 1 = always fetch, 2 = rotate.
+symbols:
+
+  - name: EURUSD
+    market: forex
+    description: Euro vs US dollar
+    priority: 1
+    session_group: fx
+    contract_size: 100000
+    tick_size: 0.00001
+    tick_value_mode: base
+    min_lot: 0.01
+    lot_step: 0.01
+    digits: 5
+    volume_meaningful: false
+    mt5: EURUSD
+    twelvedata: EUR/USD
+    yahoo: "EURUSD=X"
+    spread_ticks: 2
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 3.5
+    costs_verified: false
+    dukascopy: "EURUSD"
+
+  - name: GBPUSD
+    market: forex
+    description: British pound vs US dollar
+    priority: 1
+    session_group: fx
+    contract_size: 100000
+    tick_size: 0.00001
+    tick_value_mode: base
+    min_lot: 0.01
+    lot_step: 0.01
+    digits: 5
+    volume_meaningful: false
+    mt5: GBPUSD
+    twelvedata: GBP/USD
+    yahoo: "GBPUSD=X"
+    spread_ticks: 2
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 3.5
+    costs_verified: false
+    dukascopy: "GBPUSD"
+
+  - name: USDJPY
+    market: forex
+    description: US dollar vs Japanese yen
+    priority: 1
+    session_group: fx
+    contract_size: 100000
+    tick_size: 0.001
+    tick_value_mode: quote
+    min_lot: 0.01
+    lot_step: 0.01
+    digits: 3
+    volume_meaningful: false
+    mt5: USDJPY
+    twelvedata: USD/JPY
+    yahoo: "JPY=X"
+    spread_ticks: 2
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 3.5
+    costs_verified: false
+    dukascopy: "USDJPY"
+
+  - name: AUDUSD
+    market: forex
+    description: Australian dollar vs US dollar
+    priority: 2
+    session_group: fx
+    contract_size: 100000
+    tick_size: 0.00001
+    tick_value_mode: base
+    min_lot: 0.01
+    lot_step: 0.01
+    digits: 5
+    volume_meaningful: false
+    mt5: AUDUSD
+    twelvedata: AUD/USD
+    yahoo: "AUDUSD=X"
+    spread_ticks: 2
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 3.5
+    costs_verified: false
+    dukascopy: "AUDUSD"
+
+  - name: USDCAD
+    market: forex
+    description: US dollar vs Canadian dollar
+    priority: 2
+    session_group: fx
+    contract_size: 100000
+    tick_size: 0.00001
+    tick_value_mode: quote
+    min_lot: 0.01
+    lot_step: 0.01
+    digits: 5
+    volume_meaningful: false
+    mt5: USDCAD
+    twelvedata: USD/CAD
+    yahoo: "CAD=X"
+    spread_ticks: 2
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 3.5
+    costs_verified: false
+    dukascopy: "USDCAD"
+
+  - name: USDCHF
+    market: forex
+    description: US dollar vs Swiss franc
+    priority: 2
+    session_group: fx
+    contract_size: 100000
+    tick_size: 0.00001
+    tick_value_mode: quote
+    min_lot: 0.01
+    lot_step: 0.01
+    digits: 5
+    volume_meaningful: false
+    mt5: USDCHF
+    twelvedata: USD/CHF
+    yahoo: "CHF=X"
+    spread_ticks: 2
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 3.5
+    costs_verified: false
+    dukascopy: "USDCHF"
+
+  - name: NZDUSD
+    market: forex
+    description: New Zealand dollar vs US dollar
+    priority: 2
+    session_group: fx
+    contract_size: 100000
+    tick_size: 0.00001
+    tick_value_mode: base
+    min_lot: 0.01
+    lot_step: 0.01
+    digits: 5
+    volume_meaningful: false
+    mt5: NZDUSD
+    twelvedata: NZD/USD
+    yahoo: "NZDUSD=X"
+    spread_ticks: 2
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 3.5
+    costs_verified: false
+    dukascopy: "NZDUSD"
+
+  - name: EURJPY
+    market: forex
+    description: Euro vs Japanese yen
+    priority: 2
+    session_group: fx
+    contract_size: 100000
+    tick_size: 0.001
+    tick_value_mode: cross
+    rate_symbol: USDJPY
+    min_lot: 0.01
+    lot_step: 0.01
+    digits: 3
+    volume_meaningful: false
+    mt5: EURJPY
+    twelvedata: EUR/JPY
+    yahoo: "EURJPY=X"
+    spread_ticks: 2
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 3.5
+    costs_verified: false
+    dukascopy: "EURJPY"
+
+  - name: GBPJPY
+    market: forex
+    description: British pound vs Japanese yen
+    priority: 2
+    session_group: fx
+    contract_size: 100000
+    tick_size: 0.001
+    tick_value_mode: cross
+    rate_symbol: USDJPY
+    min_lot: 0.01
+    lot_step: 0.01
+    digits: 3
+    volume_meaningful: false
+    mt5: GBPJPY
+    twelvedata: GBP/JPY
+    yahoo: "GBPJPY=X"
+    spread_ticks: 2
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 3.5
+    costs_verified: false
+    dukascopy: "GBPJPY"
+
+  - name: XAUUSD
+    market: metals
+    description: Gold vs US dollar
+    priority: 1
+    session_group: metals
+    contract_size: 100
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 0.01
+    lot_step: 0.01
+    digits: 2
+    volume_meaningful: false
+    mt5: XAUUSD
+    twelvedata: XAU/USD
+    yahoo: "GC=F"
+    spread_ticks: 20
+    slippage_ticks: 2
+    commission_mode: per_lot
+    commission_value: 3.5
+    costs_verified: false
+    dukascopy: "XAUUSD"
+
+  - name: XAGUSD
+    market: metals
+    description: Silver vs US dollar
+    priority: 2
+    session_group: metals
+    contract_size: 5000
+    tick_size: 0.001
+    tick_value_mode: base
+    min_lot: 0.01
+    lot_step: 0.01
+    digits: 3
+    volume_meaningful: false
+    mt5: XAGUSD
+    twelvedata: XAG/USD
+    yahoo: "SI=F"
+    spread_ticks: 20
+    slippage_ticks: 2
+    commission_mode: per_lot
+    commission_value: 3.5
+    costs_verified: false
+    dukascopy: "XAGUSD"
+
+  - name: USOIL
+    market: energy
+    description: US crude oil (WTI)
+    priority: 1
+    session_group: metals
+    contract_size: 1000
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 0.01
+    lot_step: 0.01
+    digits: 2
+    volume_meaningful: false
+    mt5: USOIL
+    twelvedata: WTI/USD
+    yahoo: "CL=F"
+    spread_ticks: 3
+    slippage_ticks: 2
+    commission_mode: per_lot
+    commission_value: 3.5
+    costs_verified: false
+    dukascopy: "LIGHT.CMD/USD"
+
+  - name: US30
+    market: indices
+    description: Dow Jones 30 index
+    priority: 1
+    session_group: indices
+    contract_size: 1
+    tick_size: 1.0
+    tick_value_mode: base
+    min_lot: 0.1
+    lot_step: 0.1
+    digits: 1
+    volume_meaningful: false
+    mt5: US30
+    twelvedata: DJI
+    yahoo: "^DJI"
+    spread_ticks: 2
+    slippage_ticks: 2
+    commission_mode: per_lot
+    commission_value: 0.0
+    costs_verified: false
+    dukascopy: "USA30.IDX/USD"
+
+  - name: NAS100
+    market: indices
+    description: Nasdaq 100 index
+    priority: 1
+    session_group: indices
+    contract_size: 1
+    tick_size: 0.1
+    tick_value_mode: base
+    min_lot: 0.1
+    lot_step: 0.1
+    digits: 1
+    volume_meaningful: false
+    mt5: NAS100
+    twelvedata: NDX
+    yahoo: "^NDX"
+    spread_ticks: 10
+    slippage_ticks: 2
+    commission_mode: per_lot
+    commission_value: 0.0
+    costs_verified: false
+    dukascopy: "USATECH.IDX/USD"
+
+  - name: SPX500
+    market: indices
+    description: S&P 500 index
+    priority: 2
+    session_group: indices
+    contract_size: 1
+    tick_size: 0.1
+    tick_value_mode: base
+    min_lot: 0.1
+    lot_step: 0.1
+    digits: 1
+    volume_meaningful: false
+    mt5: SPX500
+    twelvedata: SPX
+    yahoo: "^GSPC"
+    spread_ticks: 5
+    slippage_ticks: 2
+    commission_mode: per_lot
+    commission_value: 0.0
+    costs_verified: false
+    dukascopy: "USA500.IDX/USD"
+
+  - name: GER40
+    market: indices
+    description: DAX 40 index
+    priority: 2
+    session_group: indices
+    contract_size: 1
+    tick_size: 0.1
+    tick_value_mode: cross
+    rate_symbol: EURUSD
+    min_lot: 0.1
+    lot_step: 0.1
+    digits: 1
+    volume_meaningful: false
+    mt5: GER40
+    twelvedata: DAX
+    yahoo: "^GDAXI"
+    spread_ticks: 10
+    slippage_ticks: 2
+    commission_mode: per_lot
+    commission_value: 0.0
+    costs_verified: false
+    dukascopy: "DEU.IDX/EUR"
+
+  - name: BTC
+    market: crypto
+    description: Bitcoin vs US dollar
+    priority: 1
+    session_group: crypto
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 0.00001
+    lot_step: 0.00001
+    digits: 2
+    volume_meaningful: true
+    binance: BTCUSDT
+    coinbase: BTC-USD
+    kraken: XBTUSD
+    yahoo: "BTC-USD"
+    spread_ticks: 100
+    slippage_ticks: 2
+    commission_mode: percent
+    commission_value: 0.1
+    costs_verified: false
+
+  - name: ETH
+    market: crypto
+    description: Ethereum vs US dollar
+    priority: 1
+    session_group: crypto
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 0.0001
+    lot_step: 0.0001
+    digits: 2
+    volume_meaningful: true
+    binance: ETHUSDT
+    coinbase: ETH-USD
+    kraken: ETHUSD
+    yahoo: "ETH-USD"
+    spread_ticks: 50
+    slippage_ticks: 2
+    commission_mode: percent
+    commission_value: 0.1
+    costs_verified: false
+
+  - name: SOL
+    market: crypto
+    description: Solana vs US dollar
+    priority: 2
+    session_group: crypto
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 0.001
+    lot_step: 0.001
+    digits: 2
+    volume_meaningful: true
+    binance: SOLUSDT
+    coinbase: SOL-USD
+    kraken: SOLUSD
+    yahoo: "SOL-USD"
+    spread_ticks: 2
+    slippage_ticks: 2
+    commission_mode: percent
+    commission_value: 0.1
+    costs_verified: false
+
+  - name: BNB
+    market: crypto
+    description: BNB vs US dollar
+    priority: 2
+    session_group: crypto
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 0.001
+    lot_step: 0.001
+    digits: 2
+    volume_meaningful: true
+    binance: BNBUSDT
+    coinbase: BNB-USD
+    kraken: BNBUSD
+    yahoo: "BNB-USD"
+    spread_ticks: 5
+    slippage_ticks: 2
+    commission_mode: percent
+    commission_value: 0.1
+    costs_verified: false
+
+  - name: XRP
+    market: crypto
+    description: XRP vs US dollar
+    priority: 2
+    session_group: crypto
+    contract_size: 1
+    tick_size: 0.0001
+    tick_value_mode: base
+    min_lot: 0.1
+    lot_step: 0.1
+    digits: 4
+    volume_meaningful: true
+    binance: XRPUSDT
+    coinbase: XRP-USD
+    kraken: XRPUSD
+    yahoo: "XRP-USD"
+    spread_ticks: 2
+    slippage_ticks: 2
+    commission_mode: percent
+    commission_value: 0.1
+    costs_verified: false
+
+  - name: AAPL
+    market: stocks
+    description: Apple Inc.
+    priority: 1
+    session_group: stocks
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 1
+    lot_step: 1
+    digits: 2
+    volume_meaningful: true
+    alpaca: AAPL
+    finnhub: AAPL
+    yahoo: "AAPL"
+    spread_ticks: 1
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 0.01
+    costs_verified: false
+
+  - name: MSFT
+    market: stocks
+    description: Microsoft Corp.
+    priority: 1
+    session_group: stocks
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 1
+    lot_step: 1
+    digits: 2
+    volume_meaningful: true
+    alpaca: MSFT
+    finnhub: MSFT
+    yahoo: "MSFT"
+    spread_ticks: 1
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 0.01
+    costs_verified: false
+
+  - name: NVDA
+    market: stocks
+    description: NVIDIA Corp.
+    priority: 1
+    session_group: stocks
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 1
+    lot_step: 1
+    digits: 2
+    volume_meaningful: true
+    alpaca: NVDA
+    finnhub: NVDA
+    yahoo: "NVDA"
+    spread_ticks: 1
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 0.01
+    costs_verified: false
+
+  - name: AMZN
+    market: stocks
+    description: Amazon.com Inc.
+    priority: 2
+    session_group: stocks
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 1
+    lot_step: 1
+    digits: 2
+    volume_meaningful: true
+    alpaca: AMZN
+    finnhub: AMZN
+    yahoo: "AMZN"
+    spread_ticks: 1
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 0.01
+    costs_verified: false
+
+  - name: GOOGL
+    market: stocks
+    description: Alphabet Inc. Class A
+    priority: 2
+    session_group: stocks
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 1
+    lot_step: 1
+    digits: 2
+    volume_meaningful: true
+    alpaca: GOOGL
+    finnhub: GOOGL
+    yahoo: "GOOGL"
+    spread_ticks: 1
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 0.01
+    costs_verified: false
+
+  - name: META
+    market: stocks
+    description: Meta Platforms Inc.
+    priority: 2
+    session_group: stocks
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 1
+    lot_step: 1
+    digits: 2
+    volume_meaningful: true
+    alpaca: META
+    finnhub: META
+    yahoo: "META"
+    spread_ticks: 1
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 0.01
+    costs_verified: false
+
+  - name: TSLA
+    market: stocks
+    description: Tesla Inc.
+    priority: 2
+    session_group: stocks
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 1
+    lot_step: 1
+    digits: 2
+    volume_meaningful: true
+    alpaca: TSLA
+    finnhub: TSLA
+    yahoo: "TSLA"
+    spread_ticks: 1
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 0.01
+    costs_verified: false
+
+  - name: AMD
+    market: stocks
+    description: Advanced Micro Devices Inc.
+    priority: 2
+    session_group: stocks
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 1
+    lot_step: 1
+    digits: 2
+    volume_meaningful: true
+    alpaca: AMD
+    finnhub: AMD
+    yahoo: "AMD"
+    spread_ticks: 1
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 0.01
+    costs_verified: false
+
+  - name: SPY
+    market: stocks
+    description: SPDR S&P 500 ETF
+    priority: 1
+    session_group: stocks
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 1
+    lot_step: 1
+    digits: 2
+    volume_meaningful: true
+    alpaca: SPY
+    finnhub: SPY
+    yahoo: "SPY"
+    spread_ticks: 1
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 0.01
+    costs_verified: false
+
+  - name: QQQ
+    market: stocks
+    description: Invesco QQQ Trust ETF
+    priority: 1
+    session_group: stocks
+    contract_size: 1
+    tick_size: 0.01
+    tick_value_mode: base
+    min_lot: 1
+    lot_step: 1
+    digits: 2
+    volume_meaningful: true
+    alpaca: QQQ
+    finnhub: QQQ
+    yahoo: "QQQ"
+    spread_ticks: 1
+    slippage_ticks: 1
+    commission_mode: per_lot
+    commission_value: 0.01
+    costs_verified: false
+

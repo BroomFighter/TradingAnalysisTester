@@ -1,0 +1,3615 @@
+{
+  "summary": {
+    "validated": 0,
+    "watch_only": 31,
+    "model_edge": 0,
+    "ready_actionable": 0,
+    "needs_rerun": 0,
+    "total": 31
+  },
+  "pooled": [
+    {
+      "group": "crypto",
+      "label": "POOLED",
+      "symbols": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "BNB",
+        "XRP"
+      ],
+      "status": "WATCH ONLY",
+      "out_of_sample_trades": 1322,
+      "expectancy_r": -0.056,
+      "profit_factor": 0.909,
+      "bootstrap": {
+        "mean": -0.056,
+        "low": -0.1229,
+        "high": 0.0114,
+        "resamples": 5000
+      },
+      "checks": [
+        {
+          "key": "out_of_sample_trades",
+          "name": "Out-of-sample trades",
+          "value": 1322,
+          "display": "1322",
+          "target": "at least 100",
+          "passes": true
+        },
+        {
+          "key": "expectancy_r",
+          "name": "Expectancy after costs",
+          "value": -0.056,
+          "display": "-0.06R",
+          "target": "above 0R",
+          "passes": false
+        },
+        {
+          "key": "profit_factor",
+          "name": "Profit factor",
+          "value": 0.9093,
+          "display": "0.91",
+          "target": "at least 1.20",
+          "passes": false
+        },
+        {
+          "key": "bootstrap_low_r",
+          "name": "Low end of 95% average R",
+          "value": -0.1229,
+          "display": "-0.12R (range -0.12R to 0.01R)",
+          "target": "low end above 0R (5,000 resamples)",
+          "passes": false
+        }
+      ],
+      "note": "POOLED result: all symbols in this market group are combined and the same gate thresholds apply. It is labelled POOLED, not per-symbol."
+    },
+    {
+      "group": "energy",
+      "label": "POOLED",
+      "symbols": [
+        "USOIL"
+      ],
+      "status": "WATCH ONLY",
+      "out_of_sample_trades": 60,
+      "expectancy_r": -0.2382,
+      "profit_factor": 0.624,
+      "bootstrap": {
+        "mean": -0.2382,
+        "low": -0.5025,
+        "high": 0.0328,
+        "resamples": 5000
+      },
+      "checks": [
+        {
+          "key": "out_of_sample_trades",
+          "name": "Out-of-sample trades",
+          "value": 60,
+          "display": "60",
+          "target": "at least 100",
+          "passes": false
+        },
+        {
+          "key": "expectancy_r",
+          "name": "Expectancy after costs",
+          "value": -0.2382,
+          "display": "-0.24R",
+          "target": "above 0R",
+          "passes": false
+        },
+        {
+          "key": "profit_factor",
+          "name": "Profit factor",
+          "value": 0.6239,
+          "display": "0.62",
+          "target": "at least 1.20",
+          "passes": false
+        },
+        {
+          "key": "bootstrap_low_r",
+          "name": "Low end of 95% average R",
+          "value": -0.5025,
+          "display": "-0.50R (range -0.50R to 0.03R)",
+          "target": "low end above 0R (5,000 resamples)",
+          "passes": false
+        }
+      ],
+      "note": "POOLED result: all symbols in this market group are combined and the same gate thresholds apply. It is labelled POOLED, not per-symbol."
+    },
+    {
+      "group": "forex",
+      "label": "POOLED",
+      "symbols": [
+        "EURUSD",
+        "GBPUSD",
+        "USDJPY",
+        "AUDUSD",
+        "USDCAD",
+        "USDCHF",
+        "NZDUSD",
+        "EURJPY",
+        "GBPJPY"
+      ],
+      "status": "WATCH ONLY",
+      "out_of_sample_trades": 471,
+      "expectancy_r": -0.0641,
+      "profit_factor": 0.896,
+      "bootstrap": {
+        "mean": -0.0641,
+        "low": -0.1746,
+        "high": 0.0551,
+        "resamples": 5000
+      },
+      "checks": [
+        {
+          "key": "out_of_sample_trades",
+          "name": "Out-of-sample trades",
+          "value": 471,
+          "display": "471",
+          "target": "at least 100",
+          "passes": true
+        },
+        {
+          "key": "expectancy_r",
+          "name": "Expectancy after costs",
+          "value": -0.0641,
+          "display": "-0.06R",
+          "target": "above 0R",
+          "passes": false
+        },
+        {
+          "key": "profit_factor",
+          "name": "Profit factor",
+          "value": 0.8959,
+          "display": "0.90",
+          "target": "at least 1.20",
+          "passes": false
+        },
+        {
+          "key": "bootstrap_low_r",
+          "name": "Low end of 95% average R",
+          "value": -0.1746,
+          "display": "-0.17R (range -0.17R to 0.06R)",
+          "target": "low end above 0R (5,000 resamples)",
+          "passes": false
+        }
+      ],
+      "note": "POOLED result: all symbols in this market group are combined and the same gate thresholds apply. It is labelled POOLED, not per-symbol."
+    },
+    {
+      "group": "indices",
+      "label": "POOLED",
+      "symbols": [
+        "US30",
+        "NAS100",
+        "SPX500",
+        "GER40"
+      ],
+      "status": "WATCH ONLY",
+      "out_of_sample_trades": 103,
+      "expectancy_r": -0.3531,
+      "profit_factor": 0.513,
+      "bootstrap": {
+        "mean": -0.3531,
+        "low": -0.5724,
+        "high": -0.1235,
+        "resamples": 5000
+      },
+      "checks": [
+        {
+          "key": "out_of_sample_trades",
+          "name": "Out-of-sample trades",
+          "value": 103,
+          "display": "103",
+          "target": "at least 100",
+          "passes": true
+        },
+        {
+          "key": "expectancy_r",
+          "name": "Expectancy after costs",
+          "value": -0.3531,
+          "display": "-0.35R",
+          "target": "above 0R",
+          "passes": false
+        },
+        {
+          "key": "profit_factor",
+          "name": "Profit factor",
+          "value": 0.513,
+          "display": "0.51",
+          "target": "at least 1.20",
+          "passes": false
+        },
+        {
+          "key": "bootstrap_low_r",
+          "name": "Low end of 95% average R",
+          "value": -0.5724,
+          "display": "-0.57R (range -0.57R to -0.12R)",
+          "target": "low end above 0R (5,000 resamples)",
+          "passes": false
+        }
+      ],
+      "note": "POOLED result: all symbols in this market group are combined and the same gate thresholds apply. It is labelled POOLED, not per-symbol."
+    },
+    {
+      "group": "metals",
+      "label": "POOLED",
+      "symbols": [
+        "XAUUSD",
+        "XAGUSD"
+      ],
+      "status": "WATCH ONLY",
+      "out_of_sample_trades": 99,
+      "expectancy_r": 0.1236,
+      "profit_factor": 1.237,
+      "bootstrap": {
+        "mean": 0.1236,
+        "low": -0.1335,
+        "high": 0.3817,
+        "resamples": 5000
+      },
+      "checks": [
+        {
+          "key": "out_of_sample_trades",
+          "name": "Out-of-sample trades",
+          "value": 99,
+          "display": "99",
+          "target": "at least 100",
+          "passes": false
+        },
+        {
+          "key": "expectancy_r",
+          "name": "Expectancy after costs",
+          "value": 0.1236,
+          "display": "0.12R",
+          "target": "above 0R",
+          "passes": true
+        },
+        {
+          "key": "profit_factor",
+          "name": "Profit factor",
+          "value": 1.2368,
+          "display": "1.24",
+          "target": "at least 1.20",
+          "passes": true
+        },
+        {
+          "key": "bootstrap_low_r",
+          "name": "Low end of 95% average R",
+          "value": -0.1335,
+          "display": "-0.13R (range -0.13R to 0.38R)",
+          "target": "low end above 0R (5,000 resamples)",
+          "passes": false
+        }
+      ],
+      "note": "POOLED result: all symbols in this market group are combined and the same gate thresholds apply. It is labelled POOLED, not per-symbol."
+    },
+    {
+      "group": "stocks",
+      "label": "POOLED",
+      "symbols": [
+        "AAPL",
+        "MSFT",
+        "NVDA",
+        "AMZN",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "AMD",
+        "SPY",
+        "QQQ"
+      ],
+      "status": "WATCH ONLY",
+      "out_of_sample_trades": 190,
+      "expectancy_r": -0.2662,
+      "profit_factor": 0.622,
+      "bootstrap": {
+        "mean": -0.2662,
+        "low": -0.4324,
+        "high": -0.0936,
+        "resamples": 5000
+      },
+      "checks": [
+        {
+          "key": "out_of_sample_trades",
+          "name": "Out-of-sample trades",
+          "value": 190,
+          "display": "190",
+          "target": "at least 100",
+          "passes": true
+        },
+        {
+          "key": "expectancy_r",
+          "name": "Expectancy after costs",
+          "value": -0.2662,
+          "display": "-0.27R",
+          "target": "above 0R",
+          "passes": false
+        },
+        {
+          "key": "profit_factor",
+          "name": "Profit factor",
+          "value": 0.6224,
+          "display": "0.62",
+          "target": "at least 1.20",
+          "passes": false
+        },
+        {
+          "key": "bootstrap_low_r",
+          "name": "Low end of 95% average R",
+          "value": -0.4324,
+          "display": "-0.43R (range -0.43R to -0.09R)",
+          "target": "low end above 0R (5,000 resamples)",
+          "passes": false
+        }
+      ],
+      "note": "POOLED result: all symbols in this market group are combined and the same gate thresholds apply. It is labelled POOLED, not per-symbol."
+    }
+  ],
+  "thresholds": {
+    "min_validated_trades": 100,
+    "min_profit_factor": 1.2,
+    "positive_expectancy_after_costs": true,
+    "bootstrap_resamples": 5000,
+    "bootstrap_low_above_zero": true,
+    "model_min_labelled": 120,
+    "model_min_test_rows": 300
+  },
+  "rows": [
+    {
+      "symbol": "EURUSD",
+      "market": "forex",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 46,
+            "display": "46",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.1674,
+            "display": "-0.17R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.739,
+            "display": "0.74",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.4945,
+            "display": "-0.49R (range -0.49R to 0.20R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 12329,
+          "first_bar": "2024-12-16T00:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2026-05-11T17:00:00+00:00",
+          "years": 2.0,
+          "run_seconds": 0.69,
+          "run_at": "2026-12-16T03:30:03.020493+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "costs": {
+            "spread_ticks": 2,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "12329 bars from 2024-12-16 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:03.020493+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 856,
+        "test_rows": 684,
+        "brier": 0.25606,
+        "brier_baseline": 0.22545,
+        "tp1_rate": 0.347,
+        "trained_at": "2026-12-15T05:50:28.291047+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.17R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "GBPUSD",
+      "market": "forex",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 60,
+            "display": "60",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.0079,
+            "display": "-0.01R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.9864,
+            "display": "0.99",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.3244,
+            "display": "-0.32R (range -0.32R to 0.32R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 12331,
+          "first_bar": "2024-12-16T00:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2026-05-11T17:00:00+00:00",
+          "years": 2.0,
+          "run_seconds": 0.69,
+          "run_at": "2026-12-16T03:30:03.748907+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "costs": {
+            "spread_ticks": 2,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "12331 bars from 2024-12-16 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:03.748907+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 1028,
+        "test_rows": 820,
+        "brier": 0.26635,
+        "brier_baseline": 0.2323,
+        "tp1_rate": 0.3502,
+        "trained_at": "2026-12-15T05:50:58.027283+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.01R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "USDJPY",
+      "market": "forex",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 44,
+            "display": "44",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.1006,
+            "display": "-0.10R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.8406,
+            "display": "0.84",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.4637,
+            "display": "-0.46R (range -0.46R to 0.26R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 12243,
+          "first_bar": "2024-12-16T00:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2026-05-12T00:00:00+00:00",
+          "years": 2.0,
+          "run_seconds": 0.66,
+          "run_at": "2026-12-16T03:30:04.439948+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "costs": {
+            "spread_ticks": 2,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "12243 bars from 2024-12-16 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:04.439948+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 947,
+        "test_rows": 756,
+        "brier": 0.25752,
+        "brier_baseline": 0.22142,
+        "tp1_rate": 0.3284,
+        "trained_at": "2026-12-15T05:51:29.489291+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.10R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "AUDUSD",
+      "market": "forex",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 49,
+            "display": "49",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.3352,
+            "display": "-0.34R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.5554,
+            "display": "0.56",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.6634,
+            "display": "-0.66R (range -0.66R to 0.01R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 12396,
+          "first_bar": "2024-12-16T00:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2026-05-11T01:00:00+00:00",
+          "years": 2.0,
+          "run_seconds": 0.61,
+          "run_at": "2026-12-16T03:30:05.077365+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "costs": {
+            "spread_ticks": 2,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "12396 bars from 2024-12-16 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:05.077365+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 1041,
+        "test_rows": 832,
+        "brier": 0.28665,
+        "brier_baseline": 0.23719,
+        "tp1_rate": 0.3573,
+        "trained_at": "2026-12-15T05:52:03.818789+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.34R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "USDCAD",
+      "market": "forex",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 48,
+            "display": "48",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": 0.1439,
+            "display": "0.14R",
+            "target": "above 0R",
+            "passes": true
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 1.2712,
+            "display": "1.27",
+            "target": "at least 1.20",
+            "passes": true
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.2284,
+            "display": "-0.23R (range -0.23R to 0.52R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 12400,
+          "first_bar": "2024-12-16T00:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2026-05-11T04:00:00+00:00",
+          "years": 2.0,
+          "run_seconds": 0.5,
+          "run_at": "2026-12-16T03:30:05.663855+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "costs": {
+            "spread_ticks": 2,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "12400 bars from 2024-12-16 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:05.663855+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 858,
+        "test_rows": 684,
+        "brier": 0.28582,
+        "brier_baseline": 0.22329,
+        "tp1_rate": 0.3263,
+        "trained_at": "2026-12-15T05:52:35.620020+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "AMBER",
+        "label": "Not proven yet",
+        "reason": "The out-of-sample test has not met every validation check yet."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "USDCHF",
+      "market": "forex",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 52,
+            "display": "52",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": 0.1731,
+            "display": "0.17R",
+            "target": "above 0R",
+            "passes": true
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 1.3287,
+            "display": "1.33",
+            "target": "at least 1.20",
+            "passes": true
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.1805,
+            "display": "-0.18R (range -0.18R to 0.54R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 12270,
+          "first_bar": "2024-12-16T00:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2026-05-11T18:00:00+00:00",
+          "years": 2.0,
+          "run_seconds": 0.64,
+          "run_at": "2026-12-16T03:30:06.330488+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "costs": {
+            "spread_ticks": 2,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "12270 bars from 2024-12-16 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:06.330488+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 871,
+        "test_rows": 696,
+        "brier": 0.26359,
+        "brier_baseline": 0.23201,
+        "tp1_rate": 0.3261,
+        "trained_at": "2026-12-15T05:53:05.782993+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "AMBER",
+        "label": "Not proven yet",
+        "reason": "The out-of-sample test has not met every validation check yet."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "NZDUSD",
+      "market": "forex",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 65,
+            "display": "65",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": 0.1042,
+            "display": "0.10R",
+            "target": "above 0R",
+            "passes": true
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 1.1889,
+            "display": "1.19",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.2123,
+            "display": "-0.21R (range -0.21R to 0.45R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 12397,
+          "first_bar": "2024-12-16T00:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2026-05-11T01:00:00+00:00",
+          "years": 2.0,
+          "run_seconds": 0.74,
+          "run_at": "2026-12-16T03:30:07.103515+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "costs": {
+            "spread_ticks": 2,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "12397 bars from 2024-12-16 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:07.103515+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 1075,
+        "test_rows": 860,
+        "brier": 0.26079,
+        "brier_baseline": 0.22136,
+        "tp1_rate": 0.3274,
+        "trained_at": "2026-12-15T05:53:51.046614+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "AMBER",
+        "label": "Not proven yet",
+        "reason": "The out-of-sample test has not met every validation check yet."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "EURJPY",
+      "market": "forex",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 52,
+            "display": "52",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.3086,
+            "display": "-0.31R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.561,
+            "display": "0.56",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.6058,
+            "display": "-0.61R (range -0.61R to 0.03R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 12336,
+          "first_bar": "2024-12-16T00:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2026-05-11T12:00:00+00:00",
+          "years": 2.0,
+          "run_seconds": 0.67,
+          "run_at": "2026-12-16T03:30:07.839943+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "costs": {
+            "spread_ticks": 2,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "12336 bars from 2024-12-16 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:07.839943+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 909,
+        "test_rows": 724,
+        "brier": 0.27845,
+        "brier_baseline": 0.2271,
+        "tp1_rate": 0.3498,
+        "trained_at": "2026-12-15T05:54:24.695815+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.31R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "GBPJPY",
+      "market": "forex",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 55,
+            "display": "55",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.1414,
+            "display": "-0.14R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.7741,
+            "display": "0.77",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.4462,
+            "display": "-0.45R (range -0.45R to 0.19R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 12337,
+          "first_bar": "2024-12-16T00:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2026-05-11T13:00:00+00:00",
+          "years": 2.0,
+          "run_seconds": 0.65,
+          "run_at": "2026-12-16T03:30:08.534960+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "costs": {
+            "spread_ticks": 2,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "12337 bars from 2024-12-16 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:08.534960+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 963,
+        "test_rows": 768,
+        "brier": 0.29943,
+        "brier_baseline": 0.2136,
+        "tp1_rate": 0.3136,
+        "trained_at": "2026-12-15T05:55:06.970244+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.14R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "XAUUSD",
+      "market": "metals",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 56,
+            "display": "56",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": 0.2087,
+            "display": "0.21R",
+            "target": "above 0R",
+            "passes": true
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 1.3877,
+            "display": "1.39",
+            "target": "at least 1.20",
+            "passes": true
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.1574,
+            "display": "-0.16R (range -0.16R to 0.58R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 11477,
+          "first_bar": "2024-12-15T23:00:00+00:00",
+          "last_bar": "2026-12-15T03:00:00+00:00",
+          "split_time": "2026-05-12T04:00:00+00:00",
+          "years": 2.0,
+          "run_seconds": 0.51,
+          "run_at": "2026-12-16T03:30:09.067550+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "costs": {
+            "spread_ticks": 20,
+            "slippage_ticks": 2,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "11477 bars from 2024-12-15 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:09.067550+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 969,
+        "test_rows": 772,
+        "brier": 0.25142,
+        "brier_baseline": 0.2355,
+        "tp1_rate": 0.3725,
+        "trained_at": "2026-12-15T05:55:36.549656+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "AMBER",
+        "label": "Not proven yet",
+        "reason": "The out-of-sample test has not met every validation check yet."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "XAGUSD",
+      "market": "metals",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 43,
+            "display": "43",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": 0.0127,
+            "display": "0.01R",
+            "target": "above 0R",
+            "passes": true
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 1.0378,
+            "display": "1.04",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.3344,
+            "display": "-0.33R (range -0.33R to 0.36R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 11472,
+          "first_bar": "2024-12-15T23:00:00+00:00",
+          "last_bar": "2026-12-15T03:00:00+00:00",
+          "split_time": "2026-05-12T04:00:00+00:00",
+          "years": 2.0,
+          "run_seconds": 0.53,
+          "run_at": "2026-12-16T03:30:09.684374+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "costs": {
+            "spread_ticks": 20,
+            "slippage_ticks": 2,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "11472 bars from 2024-12-15 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:09.684374+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 952,
+        "test_rows": 760,
+        "brier": 0.26771,
+        "brier_baseline": 0.23849,
+        "tp1_rate": 0.3908,
+        "trained_at": "2026-12-15T05:56:12.268598+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "AMBER",
+        "label": "Not proven yet",
+        "reason": "The out-of-sample test has not met every validation check yet."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "USOIL",
+      "market": "energy",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 60,
+            "display": "60",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.2382,
+            "display": "-0.24R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.6239,
+            "display": "0.62",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.5025,
+            "display": "-0.50R (range -0.50R to 0.03R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 11321,
+          "first_bar": "2024-12-15T23:00:00+00:00",
+          "last_bar": "2026-12-15T03:00:00+00:00",
+          "split_time": "2026-05-14T06:00:00+00:00",
+          "years": 2.0,
+          "run_seconds": 0.6,
+          "run_at": "2026-12-16T03:30:10.321180+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "costs": {
+            "spread_ticks": 3,
+            "slippage_ticks": 2,
+            "commission_mode": "per_lot",
+            "commission_value": 3.5
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "11321 bars from 2024-12-15 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:10.321180+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 927,
+        "test_rows": 740,
+        "brier": 0.26067,
+        "brier_baseline": 0.2149,
+        "tp1_rate": 0.3128,
+        "trained_at": "2026-12-15T05:56:48.305025+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.24R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "US30",
+      "market": "indices",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 27,
+            "display": "27",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.4339,
+            "display": "-0.43R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.4102,
+            "display": "0.41",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.8031,
+            "display": "-0.80R (range -0.80R to -0.02R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 3481,
+          "first_bar": "2024-12-16T14:30:00+00:00",
+          "last_bar": "2026-12-14T17:30:00+00:00",
+          "split_time": "2026-05-11T18:30:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.18,
+          "run_at": "2026-12-16T03:30:10.528673+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.0
+          },
+          "costs": {
+            "spread_ticks": 2,
+            "slippage_ticks": 2,
+            "commission_mode": "per_lot",
+            "commission_value": 0.0
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "3481 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:10.528673+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 247,
+        "test_rows": 196,
+        "brier": 0.23623,
+        "brier_baseline": 0.19588,
+        "tp1_rate": 0.2672,
+        "trained_at": "2026-12-15T05:57:01.272009+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.43R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "NAS100",
+      "market": "indices",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 22,
+            "display": "22",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.3834,
+            "display": "-0.38R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.5138,
+            "display": "0.51",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.8422,
+            "display": "-0.84R (range -0.84R to 0.29R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 3481,
+          "first_bar": "2024-12-16T14:30:00+00:00",
+          "last_bar": "2026-12-14T17:30:00+00:00",
+          "split_time": "2026-05-11T18:30:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.18,
+          "run_at": "2026-12-16T03:30:10.745703+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.0
+          },
+          "costs": {
+            "spread_ticks": 10,
+            "slippage_ticks": 2,
+            "commission_mode": "per_lot",
+            "commission_value": 0.0
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "3481 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:10.745703+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 350,
+        "test_rows": 280,
+        "brier": 0.37962,
+        "brier_baseline": 0.27978,
+        "tp1_rate": 0.3971,
+        "trained_at": "2026-12-15T05:57:16.572015+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.38R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "SPX500",
+      "market": "indices",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 23,
+            "display": "23",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.0164,
+            "display": "-0.02R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.9706,
+            "display": "0.97",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.4937,
+            "display": "-0.49R (range -0.49R to 0.49R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 3481,
+          "first_bar": "2024-12-16T14:30:00+00:00",
+          "last_bar": "2026-12-14T17:30:00+00:00",
+          "split_time": "2026-05-11T18:30:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.22,
+          "run_at": "2026-12-16T03:30:10.999089+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.0
+          },
+          "costs": {
+            "spread_ticks": 5,
+            "slippage_ticks": 2,
+            "commission_mode": "per_lot",
+            "commission_value": 0.0
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "3481 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:10.999089+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 333,
+        "test_rows": 264,
+        "brier": 0.32521,
+        "brier_baseline": 0.21898,
+        "tp1_rate": 0.3003,
+        "trained_at": "2026-12-15T05:57:32.122200+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.02R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "GER40",
+      "market": "indices",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 31,
+            "display": "31",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.5112,
+            "display": "-0.51R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.3449,
+            "display": "0.34",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.8328,
+            "display": "-0.83R (range -0.83R to -0.14R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 4541,
+          "first_bar": "2024-12-16T08:00:00+00:00",
+          "last_bar": "2026-12-14T16:30:00+00:00",
+          "split_time": "2026-05-15T13:00:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.25,
+          "run_at": "2026-12-16T03:30:11.286898+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.0
+          },
+          "costs": {
+            "spread_ticks": 10,
+            "slippage_ticks": 2,
+            "commission_mode": "per_lot",
+            "commission_value": 0.0
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "4541 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:11.286898+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": false,
+        "status": "NO EDGE",
+        "rows": 339,
+        "test_rows": 268,
+        "brier": 0.34016,
+        "brier_baseline": 0.1965,
+        "tp1_rate": 0.2714,
+        "trained_at": "2026-12-15T05:57:56.520275+00:00",
+        "note": "4-fold walk-forward on unseen signals. The model did not beat the baseline out of sample, so NO EDGE.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.51R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "BTC",
+      "market": "crypto",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 267,
+            "display": "267",
+            "target": "at least 100",
+            "passes": true
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.0977,
+            "display": "-0.10R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.8411,
+            "display": "0.84",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.2427,
+            "display": "-0.24R (range -0.24R to 0.05R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 50001,
+          "first_bar": "2021-04-01T08:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2025-03-30T04:00:00+00:00",
+          "years": 5.7,
+          "run_seconds": 4.2,
+          "run_at": "2026-12-16T03:30:15.522443+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "percent",
+            "commission_value": 0.1
+          },
+          "costs": {
+            "spread_ticks": 100,
+            "slippage_ticks": 2,
+            "commission_mode": "percent",
+            "commission_value": 0.1
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "50001 bars from 2021-04-01 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:15.522443+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 1539,
+        "test_rows": 660,
+        "brier": 0.22522,
+        "brier_baseline": 0.23256,
+        "tp1_rate": 0.3461,
+        "trained_at": null,
+        "note": "Out-of-time check on the newest 30% of this symbol's signals. It has not been walk-forwarded yet, so it is shown as WATCH ONLY.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.10R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "ETH",
+      "market": "crypto",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 239,
+            "display": "239",
+            "target": "at least 100",
+            "passes": true
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.0394,
+            "display": "-0.04R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.9341,
+            "display": "0.93",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.2014,
+            "display": "-0.20R (range -0.20R to 0.12R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 50001,
+          "first_bar": "2021-04-01T08:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2025-03-30T04:00:00+00:00",
+          "years": 5.7,
+          "run_seconds": 4.27,
+          "run_at": "2026-12-16T03:30:19.896789+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "percent",
+            "commission_value": 0.1
+          },
+          "costs": {
+            "spread_ticks": 50,
+            "slippage_ticks": 2,
+            "commission_mode": "percent",
+            "commission_value": 0.1
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "50001 bars from 2021-04-01 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:19.896789+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 1390,
+        "test_rows": 596,
+        "brier": 0.22683,
+        "brier_baseline": 0.23287,
+        "tp1_rate": 0.3449,
+        "trained_at": null,
+        "note": "Out-of-time check on the newest 30% of this symbol's signals. It has not been walk-forwarded yet, so it is shown as WATCH ONLY.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.04R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "SOL",
+      "market": "crypto",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 276,
+            "display": "276",
+            "target": "at least 100",
+            "passes": true
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.0419,
+            "display": "-0.04R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.9315,
+            "display": "0.93",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.1942,
+            "display": "-0.19R (range -0.19R to 0.10R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 50001,
+          "first_bar": "2021-04-01T08:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2025-03-30T04:00:00+00:00",
+          "years": 5.7,
+          "run_seconds": 3.34,
+          "run_at": "2026-12-16T03:30:23.290128+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "percent",
+            "commission_value": 0.1
+          },
+          "costs": {
+            "spread_ticks": 2,
+            "slippage_ticks": 2,
+            "commission_mode": "percent",
+            "commission_value": 0.1
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "50001 bars from 2021-04-01 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:23.290128+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 1698,
+        "test_rows": 729,
+        "brier": 0.21567,
+        "brier_baseline": 0.21899,
+        "tp1_rate": 0.3387,
+        "trained_at": null,
+        "note": "Out-of-time check on the newest 30% of this symbol's signals. It has not been walk-forwarded yet, so it is shown as WATCH ONLY.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.04R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "BNB",
+      "market": "crypto",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 274,
+            "display": "274",
+            "target": "at least 100",
+            "passes": true
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.1182,
+            "display": "-0.12R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.8147,
+            "display": "0.81",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.2635,
+            "display": "-0.26R (range -0.26R to 0.03R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 50001,
+          "first_bar": "2021-04-01T08:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2025-03-30T04:00:00+00:00",
+          "years": 5.7,
+          "run_seconds": 3.38,
+          "run_at": "2026-12-16T03:30:26.774892+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "percent",
+            "commission_value": 0.1
+          },
+          "costs": {
+            "spread_ticks": 5,
+            "slippage_ticks": 2,
+            "commission_mode": "percent",
+            "commission_value": 0.1
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "50001 bars from 2021-04-01 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:26.774892+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 1598,
+        "test_rows": 686,
+        "brier": 0.23213,
+        "brier_baseline": 0.23732,
+        "tp1_rate": 0.3525,
+        "trained_at": null,
+        "note": "Out-of-time check on the newest 30% of this symbol's signals. It has not been walk-forwarded yet, so it is shown as WATCH ONLY.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.12R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "XRP",
+      "market": "crypto",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 266,
+            "display": "266",
+            "target": "at least 100",
+            "passes": true
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": 0.0206,
+            "display": "0.02R",
+            "target": "above 0R",
+            "passes": true
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 1.0332,
+            "display": "1.03",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.1366,
+            "display": "-0.14R (range -0.14R to 0.18R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 50001,
+          "first_bar": "2021-04-01T08:00:00+00:00",
+          "last_bar": "2026-12-15T04:00:00+00:00",
+          "split_time": "2025-03-30T04:00:00+00:00",
+          "years": 5.7,
+          "run_seconds": 2.82,
+          "run_at": "2026-12-16T03:30:29.654412+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "percent",
+            "commission_value": 0.1
+          },
+          "costs": {
+            "spread_ticks": 2,
+            "slippage_ticks": 2,
+            "commission_mode": "percent",
+            "commission_value": 0.1
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "50001 bars from 2021-04-01 to 2026-12-15",
+        "last_run": "2026-12-16T03:30:29.654412+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 1596,
+        "test_rows": 685,
+        "brier": 0.23035,
+        "brier_baseline": 0.23516,
+        "tp1_rate": 0.3902,
+        "trained_at": null,
+        "note": "Out-of-time check on the newest 30% of this symbol's signals. It has not been walk-forwarded yet, so it is shown as WATCH ONLY.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "AMBER",
+        "label": "Not proven yet",
+        "reason": "The out-of-sample test has not met every validation check yet."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "AAPL",
+      "market": "stocks",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 21,
+            "display": "21",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.3428,
+            "display": "-0.34R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.551,
+            "display": "0.55",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.8355,
+            "display": "-0.84R (range -0.84R to 0.22R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 3481,
+          "first_bar": "2024-12-16T14:30:00+00:00",
+          "last_bar": "2026-12-14T17:30:00+00:00",
+          "split_time": "2026-05-11T18:30:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.22,
+          "run_at": "2026-12-16T03:30:29.917099+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "costs": {
+            "spread_ticks": 1,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "3481 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:29.917099+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 151,
+        "test_rows": 66,
+        "brier": 0.1115,
+        "brier_baseline": 0.16324,
+        "tp1_rate": 0.2811,
+        "trained_at": null,
+        "note": "Edge was found on 66 test signals, but the gate needs at least 300 unseen signals.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.34R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "MSFT",
+      "market": "stocks",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 22,
+            "display": "22",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.0392,
+            "display": "-0.04R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.9385,
+            "display": "0.94",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.5623,
+            "display": "-0.56R (range -0.56R to 0.55R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 3481,
+          "first_bar": "2024-12-16T14:30:00+00:00",
+          "last_bar": "2026-12-14T17:30:00+00:00",
+          "split_time": "2026-05-11T18:30:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.19,
+          "run_at": "2026-12-16T03:30:30.187381+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "costs": {
+            "spread_ticks": 1,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "3481 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:30.187381+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 194,
+        "test_rows": 84,
+        "brier": 0.21623,
+        "brier_baseline": 0.25212,
+        "tp1_rate": 0.3309,
+        "trained_at": null,
+        "note": "Edge was found on 84 test signals, but the gate needs at least 300 unseen signals.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.04R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "NVDA",
+      "market": "stocks",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 15,
+            "display": "15",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": 0.1807,
+            "display": "0.18R",
+            "target": "above 0R",
+            "passes": true
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 1.3013,
+            "display": "1.30",
+            "target": "at least 1.20",
+            "passes": true
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.5537,
+            "display": "-0.55R (range -0.55R to 1.03R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 3481,
+          "first_bar": "2024-12-16T14:30:00+00:00",
+          "last_bar": "2026-12-14T17:30:00+00:00",
+          "split_time": "2026-05-11T18:30:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.2,
+          "run_at": "2026-12-16T03:30:30.411889+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "costs": {
+            "spread_ticks": 1,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "3481 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:30.411889+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 150,
+        "test_rows": 65,
+        "brier": 0.17166,
+        "brier_baseline": 0.22492,
+        "tp1_rate": 0.386,
+        "trained_at": null,
+        "note": "Edge was found on 65 test signals, but the gate needs at least 300 unseen signals.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "AMBER",
+        "label": "Not proven yet",
+        "reason": "The out-of-sample test has not met every validation check yet."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "AMZN",
+      "market": "stocks",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 17,
+            "display": "17",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.5203,
+            "display": "-0.52R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.3696,
+            "display": "0.37",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -1.0013,
+            "display": "-1.00R (range -1.00R to 0.05R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 3481,
+          "first_bar": "2024-12-16T14:30:00+00:00",
+          "last_bar": "2026-12-14T17:30:00+00:00",
+          "split_time": "2026-05-11T18:30:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.18,
+          "run_at": "2026-12-16T03:30:30.631974+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "costs": {
+            "spread_ticks": 1,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "3481 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:30.631974+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 129,
+        "test_rows": 56,
+        "brier": 0.18283,
+        "brier_baseline": 0.19861,
+        "tp1_rate": 0.3027,
+        "trained_at": null,
+        "note": "Edge was found on 56 test signals, but the gate needs at least 300 unseen signals.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.52R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "GOOGL",
+      "market": "stocks",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 15,
+            "display": "15",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.1238,
+            "display": "-0.12R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.8136,
+            "display": "0.81",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.7689,
+            "display": "-0.77R (range -0.77R to 0.54R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 3481,
+          "first_bar": "2024-12-16T14:30:00+00:00",
+          "last_bar": "2026-12-14T17:30:00+00:00",
+          "split_time": "2026-05-11T18:30:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.17,
+          "run_at": "2026-12-16T03:30:30.835863+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "costs": {
+            "spread_ticks": 1,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "3481 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:30.835863+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 158,
+        "test_rows": 68,
+        "brier": 0.18422,
+        "brier_baseline": 0.20058,
+        "tp1_rate": 0.3186,
+        "trained_at": null,
+        "note": "Edge was found on 68 test signals, but the gate needs at least 300 unseen signals.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.12R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "META",
+      "market": "stocks",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 17,
+            "display": "17",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.6039,
+            "display": "-0.60R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.2687,
+            "display": "0.27",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -1.0004,
+            "display": "-1.00R (range -1.00R to -0.12R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 3481,
+          "first_bar": "2024-12-16T14:30:00+00:00",
+          "last_bar": "2026-12-14T17:30:00+00:00",
+          "split_time": "2026-05-11T18:30:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.18,
+          "run_at": "2026-12-16T03:30:31.054741+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "costs": {
+            "spread_ticks": 1,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "3481 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:31.054741+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 145,
+        "test_rows": 63,
+        "brier": 0.13469,
+        "brier_baseline": 0.16446,
+        "tp1_rate": 0.274,
+        "trained_at": null,
+        "note": "Edge was found on 63 test signals, but the gate needs at least 300 unseen signals.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.60R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "TSLA",
+      "market": "stocks",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 24,
+            "display": "24",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.5129,
+            "display": "-0.51R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.3538,
+            "display": "0.35",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.8657,
+            "display": "-0.87R (range -0.87R to -0.09R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 3481,
+          "first_bar": "2024-12-16T14:30:00+00:00",
+          "last_bar": "2026-12-14T17:30:00+00:00",
+          "split_time": "2026-05-11T18:30:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.18,
+          "run_at": "2026-12-16T03:30:31.262611+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "costs": {
+            "spread_ticks": 1,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "3481 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:31.262611+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 170,
+        "test_rows": 74,
+        "brier": 0.13656,
+        "brier_baseline": 0.18513,
+        "tp1_rate": 0.3156,
+        "trained_at": null,
+        "note": "Edge was found on 74 test signals, but the gate needs at least 300 unseen signals.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.51R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "AMD",
+      "market": "stocks",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 17,
+            "display": "17",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": 0.261,
+            "display": "0.26R",
+            "target": "above 0R",
+            "passes": true
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 1.4729,
+            "display": "1.47",
+            "target": "at least 1.20",
+            "passes": true
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.3986,
+            "display": "-0.40R (range -0.40R to 0.94R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 3481,
+          "first_bar": "2024-12-16T14:30:00+00:00",
+          "last_bar": "2026-12-14T17:30:00+00:00",
+          "split_time": "2026-05-11T18:30:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.24,
+          "run_at": "2026-12-16T03:30:31.535751+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "costs": {
+            "spread_ticks": 1,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "3481 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:31.535751+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 168,
+        "test_rows": 73,
+        "brier": 0.20291,
+        "brier_baseline": 0.22006,
+        "tp1_rate": 0.3734,
+        "trained_at": null,
+        "note": "Edge was found on 73 test signals, but the gate needs at least 300 unseen signals.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "AMBER",
+        "label": "Not proven yet",
+        "reason": "The out-of-sample test has not met every validation check yet."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "SPY",
+      "market": "stocks",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 23,
+            "display": "23",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.3302,
+            "display": "-0.33R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.4956,
+            "display": "0.50",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.6984,
+            "display": "-0.70R (range -0.70R to 0.09R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 3481,
+          "first_bar": "2024-12-16T14:30:00+00:00",
+          "last_bar": "2026-12-14T17:30:00+00:00",
+          "split_time": "2026-05-11T18:30:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.17,
+          "run_at": "2026-12-16T03:30:31.750206+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "costs": {
+            "spread_ticks": 1,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "3481 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:31.750206+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 233,
+        "test_rows": 101,
+        "brier": 0.16287,
+        "brier_baseline": 0.17103,
+        "tp1_rate": 0.2635,
+        "trained_at": null,
+        "note": "Edge was found on 101 test signals, but the gate needs at least 300 unseen signals.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.33R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    },
+    {
+      "symbol": "QQQ",
+      "market": "stocks",
+      "gate": {
+        "status": "WATCH ONLY",
+        "note": "Out-of-sample results do not meet the gate.",
+        "checks": [
+          {
+            "key": "out_of_sample_trades",
+            "name": "Out-of-sample trades",
+            "value": 19,
+            "display": "19",
+            "target": "at least 100",
+            "passes": false
+          },
+          {
+            "key": "expectancy_r",
+            "name": "Expectancy after costs",
+            "value": -0.4627,
+            "display": "-0.46R",
+            "target": "above 0R",
+            "passes": false
+          },
+          {
+            "key": "profit_factor",
+            "name": "Profit factor",
+            "value": 0.3731,
+            "display": "0.37",
+            "target": "at least 1.20",
+            "passes": false
+          },
+          {
+            "key": "bootstrap_low_r",
+            "name": "Low end of 95% average R",
+            "value": -0.8173,
+            "display": "-0.82R (range -0.82R to -0.02R)",
+            "target": "low end above 0R (5,000 resamples)",
+            "passes": false
+          }
+        ],
+        "evidence": {
+          "bars": 3481,
+          "first_bar": "2024-12-16T14:30:00+00:00",
+          "last_bar": "2026-12-14T17:30:00+00:00",
+          "split_time": "2026-05-11T18:30:00+00:00",
+          "years": 1.99,
+          "run_seconds": 0.18,
+          "run_at": "2026-12-16T03:30:31.951246+00:00",
+          "strategy": "ALL",
+          "options": {
+            "sizer": "risk_pct",
+            "risk_pct": 0.5,
+            "fixed_lots": 0.0,
+            "entry_order": "market",
+            "entry_expiry": 3,
+            "trail_atr": 0.0,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "costs": {
+            "spread_ticks": 1,
+            "slippage_ticks": 1,
+            "commission_mode": "per_lot",
+            "commission_value": 0.01
+          },
+          "in_sample_fraction": 0.7,
+          "study_only": false,
+          "strategy_overrides": false
+        },
+        "tested": "3481 bars from 2024-12-16 to 2026-12-14",
+        "last_run": "2026-12-16T03:30:31.951246+00:00"
+      },
+      "model": {
+        "trained": true,
+        "ok": true,
+        "report_found": true,
+        "passes": false,
+        "edge": false,
+        "raw_edge": true,
+        "status": "NO EDGE",
+        "rows": 228,
+        "test_rows": 98,
+        "brier": 0.22054,
+        "brier_baseline": 0.26294,
+        "tp1_rate": 0.3988,
+        "trained_at": null,
+        "note": "Edge was found on 98 test signals, but the gate needs at least 300 unseen signals.",
+        "min_labelled": 120,
+        "min_test_rows": 300,
+        "check": {
+          "key": "model_edge",
+          "name": "Signal model walk-forward edge",
+          "value": "no",
+          "display": "no",
+          "target": "beats the baseline on 300+ unseen signals",
+          "passes": false
+        }
+      },
+      "traffic_light": {
+        "colour": "RED",
+        "label": "Losing after costs",
+        "reason": "Out-of-sample average result is -0.46R after costs, so it loses money on average."
+      },
+      "needs_rerun": false
+    }
+  ]
+}
