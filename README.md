@@ -1,268 +1,173 @@
-# PropDesk
+# Trading Analysis Lab
 
-A local, signal-only trading terminal for prop-firm preparation. It analyses forex,
-metals, energy, indices, crypto and US stocks, produces trade plans, and enforces firm
-risk rules. **It never places orders.** There is no order-placing code anywhere, and a
-test fails if any appears.
+Two local trading-study tools in one repository:
 
-Runs on Windows (main target), macOS and Linux. Crypto works with no key.
+| Project | What it does | Money mode |
+|---|---|---|
+| **PropDesk** (root folder) | Signal-only trading terminal for prop-firm practice. It analyses markets, builds trade plans, runs backtests and applies risk rules. | **No orders at all.** There is no order-placing code, and a test fails if one appears. |
+| **QQQ Pilot** (`qqq_pilot/`) | QQQ options bot on Alpaca with a read-only dashboard, trade journal, replay tools and research notes. | **Paper money only.** It uses Alpaca Paper Trading and has no live-trading switch. |
+
+Both projects are for learning and research. They are not financial advice and promise no profit.
 
 ---
 
-## 1. Setup from zero on Windows
+## PropDesk
 
-1. **Install Python 3.11** from <https://www.python.org/downloads/release/python-3119/>.
-   Tick **Add python.exe to PATH** during setup. (3.11 is the newest version that the
-   MetaTrader5 package supports.)
-2. **Install Node.js 20 or 22 LTS** from <https://nodejs.org/>. This builds the interface.
-3. Open the project folder in File Explorer, right-click inside it, and choose
-   **Open in Terminal** (or open Git Bash there).
-4. Start the app:
+A local, signal-only terminal for prop-firm preparation. It covers forex, metals, energy, indices, crypto and US stocks.
 
-   ```bash
+Main features:
+
+- Live dashboard, scanner, charts and analysis for a watchlist of symbols.
+- Trade plans with entry, stop, size and risk arithmetic.
+- Risk rules for prop-firm accounts, including daily and maximum loss floors.
+- Backtest lab with 70/30 in-sample and out-of-sample split, execution options, analyzers and Monte Carlo stress tests.
+- Validation gate: a symbol becomes `VALIDATED` only after its tested history passes the trade-count, expectancy and profit-factor tests.
+- Paper-trade journal with TradingView manual fill logging and a paper vs backtest scoreboard.
+- Data from keyless Yahoo Finance or Binance, with optional MetaTrader 5, Twelve Data, Finnhub and Alpaca feeds.
+
+### Run PropDesk on Windows
+
+Requirements: Python 3.11 and Node.js 20 or 22 LTS.
+
+1. Open a terminal in the repository root.
+2. Start the app:
+
+   ```powershell
    python run.py
    ```
 
-   The first run creates `.venv`, installs the pinned Python dependencies, installs the
-   frontend dependencies and builds the interface. It then prints:
+   The first run creates `.venv`, installs the Python and frontend dependencies, and builds the interface.
+3. Open <http://127.0.0.1:8000>.
+4. Stop it with `Ctrl+C`.
 
-   ```text
-   PropDesk is starting at http://127.0.0.1:8000
-   ```
+Optional API keys go in `.env` (copy `.env.example` first). Keys stay on your computer, and `.env` is ignored by Git.
 
-5. Open **http://127.0.0.1:8000** in your browser.
-6. Stop the app with **Ctrl+C** in the terminal.
+Full PropDesk setup, page list, feed details, risk rules, backtests and validation steps are kept in [docs/PROPDESK.md](docs/PROPDESK.md). Other source docs:
 
-If `python` is not found, use `py -3.11 run.py`. To rebuild the interface after changes:
-`cd frontend && npm run build`.
-
-### Optional keys
-
-Copy `.env.example` to `.env` and fill what you have:
-
-| Variable | What it gives you | Where to get it |
-|---|---|---|
-| `TWELVEDATA_API_KEY` | Forex, metals, energy and index candles and quotes | <https://twelvedata.com/pricing> (free plan: about 8 credits/min, 800/day) |
-| `FINNHUB_API_KEY` | US stock candles (fallback) and company news | <https://finnhub.io/register> (free: 60 calls/min) |
-| `APCA_API_KEY_ID`, `APCA_API_SECRET_KEY` | US stocks and ETFs over the free IEX feed | <https://alpaca.markets/> |
-| `X_BEARER_TOKEN` | Optional X (Twitter) collection. Paid, off by default. | <https://console.x.com> |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Optional Telegram alerts, off by default | Telegram BotFather |
-| `DISCORD_WEBHOOK_URL` | Optional Discord alerts, off by default | Discord channel settings |
-
-Keys stay in `.env` on this computer. They are never logged or sent to the browser.
-
-### TradingView paper trading (your first step)
-
-You will practise on TradingView's own Paper Trading before paying for a challenge.
-TradingView has **no public paper-trading API**, so PropDesk does not connect to it and
-never sends an order. Instead:
-
-1. Wait for an **ACTIONABLE** signal card.
-2. Press **TradingView ↗** to open the same symbol and timeframe (mapped in
-   `backend/tradingview.py`; override any symbol with `tradingview:` in `symbols.yaml`).
-3. Place the order by hand in TradingView Paper Trading, using the card's entry, stop and size.
-4. Return to the card and press **Log TradingView fill**. Type the price TradingView gave you
-   and the lot size. The risk engine re-checks the fill, the stop side and the 0.25 ATR chase rule.
-5. When you close in TradingView, press **Close…** in the Risk cockpit and type your exit price.
-
-The journal records the venue (`tradingview paper`). Set this mode in **Settings → How you
-trade**. The alternative, PropDesk paper, fills at the live quote inside the app.
-
-### MetaTrader 5 (best prices for a prop firm)
-
-1. Install the MetaTrader 5 terminal from your broker or prop firm and log in to a
-   demo or trial account.
-2. Install the package in the project environment:
-   `.venv\Scripts\python -m pip install MetaTrader5`
-3. Keep the terminal running and logged in. PropDesk connects at startup and uses the
-   broker's prices and symbol names from `symbols.yaml`.
-4. Use an **investor (read-only) password** if your broker offers one.
-
-Without MetaTrader, every symbol falls back to a **keyless Yahoo Finance feed**. FX,
-metals, energy, indices, stocks and crypto all show live prices, and the source column
-says `yahoo`. That feed is public and can lag a few minutes, so it is not called an
-exchange feed. If it is unreachable, the symbol shows `NOT CONFIGURED` or `STALE` and no
-signals are produced. That is deliberate: no invented prices.
-
-### CSV import
-
-Put files named `SYMBOL_TF.csv` (for example `EURUSD_H1.csv`) in `data/import/`, then
-press **Rescan CSV imports** in Settings (or restart). Required columns:
-`time, open, high, low, close`; `volume` is optional. Times must include a timezone or
-are treated as UTC.
+- [docs/PROPDESK.md](docs/PROPDESK.md) — the original PropDesk setup and feature guide.
+- [STRATEGIES.md](STRATEGIES.md) — strategy definitions and tests.
+- [SELF_LEARNING.md](SELF_LEARNING.md) — model training notes.
+- [ASSUMPTIONS.md](ASSUMPTIONS.md) — assumptions and limits.
+- [SECURITY.md](SECURITY.md) — local security and dependency checks.
+- [PROGRESS.md](PROGRESS.md) — build progress and open items.
 
 ---
 
-## 2. What runs where
+## QQQ Pilot
 
-- One process serves the API and the built interface at **http://127.0.0.1:8000**.
-- The server binds to `127.0.0.1` only and checks the `Host` and `Origin` headers on
-  HTTP and WebSocket requests.
-- Market data refreshes in the background (crypto every minute; closed H1 candles are
-  merged into Parquet files). Signals are scanned every minute.
-- The calendar refreshes every 6 hours; news every 30 minutes.
-- All times are stored in UTC and displayed in Dubai time (UTC+4).
-- The daily reset is 00:00 Europe/Prague: **03:00 Dubai in winter, 02:00 in summer**.
+A complete paper-only QQQ options bot for Alpaca, inside `qqq_pilot/`.
 
-## 3. Pages
+It watches closed 1-minute QQQ candles during US regular trading hours and uses:
 
-| Page | What it is for |
-|---|---|
-| Dashboard | Equity, floors, headroom, top signals, data health, upcoming events, briefing, readiness |
-| Scanner | Every watchlist symbol with state, health, last price and NO TRADE reason |
-| Chart & analysis | Candles with EMA20/50/200 and entry/stop/target lines, biases, levels, zones, sessions, correlations, prediction |
-| Signals | Full signal cards with score breakdown, position size, risk arithmetic, model and backtest status |
-| Risk cockpit | Both floors, headroom meters, reset countdown, target progress, consistency, lockout, paper trades, manual account entry |
-| Calendar | ForexFactory weekly events in Dubai time |
-| Backtest lab | Event-driven backtest, 70/30 split, validation gate, execution options (order type, trailing stop, sizer, commission scheme), analyzers, Monte Carlo challenge simulator, strategy D holdout and cost stress run |
-| Validation | One checklist for every symbol: pass/fail for each gate requirement with actual value and target, last run date, tested history window, evidence status, model-edge details, strategy D in-sample/out-of-sample/holdout and stress result. Buttons to re-run stale gates and train all models |
-| Today | Plain status, money still at risk, next step, and the strategy D challenge simulator in plain English |
-| Research | Study-only strategy research across symbols: drop C, test A or B alone, ATR trailing stop, TP2 4R, ADX filter, H4 trend filter for B. Never updates the gate |
-| Journal | Notes, results in R, rule adherence, CSV export, readiness panel, and the paper vs backtest scoreboard |
-| Settings | Watchlist, keys, alerts, X budget, per-symbol editable costs with a verified tick, history coverage and download button, CSV rescan, data quality, security notes |
-| Glossary | Plain-English definitions of every trading term in the interface |
+- EMA 9, EMA 21 and EMA 50.
+- IEX volume-weighted average price (`IEX_VWAP`, not full-market VWAP).
+- Alpaca indicative option quotes (approximate quotes, not OPRA NBBO).
 
-## 3a. Backtrader-style features
+The bot buys one call or put contract at a time on a fresh cross of all four lines. It sizes each trade from risk limits, sets a stop from entry, logs every taken or rejected signal with a reason, and never retries a rejected signal. The same strategy, exit and journal code runs in live paper mode, replay and tests.
 
-Some features are modelled on the open-source backtrader library and use plain words in the UI:
+Exits include a 25% stop loss, profit lock at +20% to +5%, trailing stop at +30% with a 12% trail, a 60-minute time stop, and flattening 20 minutes before the close.
 
-- **Execution options in the Backtest lab:** entry order type (Market at next open, Limit at the
-  signal entry, or Stop at the signal entry, valid for N candles), trailing stop in ATR, sizer
-  (risk percent or fixed lots) and commission scheme (per lot, percent of trade value, or fixed
-  per trade). Defaults match the original run, so the validation gate is unchanged. A custom run is
-  for study and does not update the VALIDATED gate.
-- **Analyzers:** SQN, Sharpe, Sortino, Calmar, annual return (CAGR), max drawdown in percent and
-  cash, recovery factor, longest drawdown in trades, winning streak, best and worst trade.
-- **Indicator library on the chart:** SMA 20/50, WMA, Bollinger, Donchian and Keltner overlays, plus
-  a Stochastic, Williams %R, CCI or rate-of-change pane. They are chart tools only. No strategy or
-  validation gate uses them.
-- **Strategy research:** select one strategy (A, B or C) in the Backtest lab, or use
-  "Compare A / B / C" to test each strategy alone on the same 70/30 split. The Research page runs
-  study-only parameter and filter variations on several symbols: drop C (A + B), A alone, B alone,
-  1 ATR trailing stop, TP2 at 4R, ADX at least 25 on A and B entries, and B needing the H4 trend
-  in the breakout direction. Single-strategy and variant runs are STUDY ONLY and never change the
-  saved VALIDATED gate. Promote a change only when the default ALL run in the Backtest lab passes
-  the gate on more symbols afterwards.
-- **Account-currency PnL:** quote-quoted pairs (USDJPY, USDCAD, USDCHF) and cross-quoted pairs
-  (EURJPY, GBPJPY with USDJPY; GER40 with EURUSD) convert PnL and sizing to USD in backtests,
-  signal cards and paper PnL. The same USD rate is used in all three places. R multiples are
-  therefore in risk units, and a stop-out is about -1R.
-- **Gate evidence:** a gate run (default options, ALL) always uses the longest stored H1 and saves
-  the bars, first and last date, costs, run time and run date with the result. Single-strategy or
-  custom-option runs use the chosen candle limit and save nothing. The Validation page flags
-  symbols whose stored H1 has changed since the last gate run and can re-run stale gates.
-- **Model edge:** the signal model uses a 4-fold expanding walk-forward test with an embargo. It
-  needs at least 120 labelled signals and 100 unseen test signals, and it must beat the baseline
-  Brier score. A model file is saved only when this gate passes.
+Paper results use Alpaca's indicative feed and optimistic paper fills. They are labelled `INDICATIVE_FEED_SIMULATION` and are **not** proof of live fills or future profit. The bot also labels IEX data as partial market volume.
 
-## 4. Tests
+### Run QQQ Pilot on Windows
 
-```bash
-.venv\Scripts\python -m pytest tests -q
+Requirements: Python 3.11 or 3.12.
+
+1. Go to the bot folder and create its environment:
+
+   ```powershell
+   cd qqq_pilot
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
+
+2. Copy `.env.example` to `.env` and fill these values:
+
+   ```dotenv
+   ALPACA_API_KEY=your_paper_key_id
+   ALPACA_SECRET_KEY=your_paper_secret_key
+   DASHBOARD_TOKEN=a_long_random_string
+   ALLOWED_ORIGINS=http://127.0.0.1:8000,http://localhost:8000
+   ```
+
+   Use **Paper Trading** keys from Alpaca only. Never use live keys and never commit `.env`.
+
+3. Run the startup check:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m bot check
+   ```
+
+   All 8 checks must pass. This check places no order.
+
+4. Start the paper bot:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m bot run
+   ```
+
+5. Start the read-only dashboard in a second terminal:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m uvicorn web.app:create_app --factory --host 127.0.0.1 --port 8000
+   ```
+
+   Open <http://127.0.0.1:8000> and enter the `DASHBOARD_TOKEN` from `.env`.
+
+On Windows you can also double-click `qqq_pilot\start_pilot.cmd` to start both programs.
+
+Full QQQ Pilot setup, commands, settings, dashboard notes and emergency-stop steps are in [qqq_pilot/README.md](qqq_pilot/README.md).
+
+### QQQ Pilot research and review
+
+- [qqq_pilot/PROGRESS.md](qqq_pilot/PROGRESS.md) — baseline, tests, daily checks and restart steps.
+- [qqq_pilot/RESEARCH.md](qqq_pilot/RESEARCH.md) — research limits and the pre-registered relative-volume filter test.
+- [qqq_pilot/ASSUMPTIONS.md](qqq_pilot/ASSUMPTIONS.md) — data and execution assumptions.
+- `review_journal.py` — read-only offline review of saved signals and trades.
+
+The bot collects paper data with frozen settings. Do not change strategy rules during collection or tune settings on later-period data.
+
+---
+
+## Tests
+
+PropDesk:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests -q
 ```
 
-The suite covers:
+QQQ Pilot:
 
-1. FTMO 2-Step floors at $100k/$104k: daily $99,000, max-loss $90,000.
-2. FTMO 1-Step floors: $101,000 daily, $94,000 trailing; next midnight keeps $94,000.
-3. EURUSD sizing: risk $50, stop 0.0020 → 0.25 lots.
-4. XAUUSD sizing: risk $50, stop $10 → 0.05 lots.
-5. USDJPY sizing: risk $50 at 150.00, stop 0.30 → 0.25 lots.
-6. Equity $99,600, floor $99,000, buffer $1,000, new risk $500 → BLOCKED.
-7. Truncated data produces the same signals as full data up to that time.
-8. A stale feed produces no actionable signal.
-9. No order-placing call exists anywhere.
-10. The Prague reset is 03:00 Dubai in winter and 02:00 in summer.
-11. A model trained on shuffled labels shows no edge.
-12. Features at an earlier bar do not change when later data is added.
-13. W = 1.4 and L = 1.1 give a break-even of 0.44.
-14. TradingView links build correctly, a manual fill is saved with its venue, a fill too far
-    from the plan is refused, and a stop on the wrong side is refused. WATCH ONLY and
-    BLOCKED signals refuse a paper fill.
-15. Every symbol has a keyless Yahoo ticker, and the Yahoo parser drops empty bars.
-16. Analyzer math (SQN, drawdown, streaks), indicator definitions and no look-ahead, limit and
-    stop order fills, trailing stop ratchet, fixed-lot sizer and commission schemes.
+```powershell
+cd qqq_pilot
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
-## 5. Honest status
+The QQQ Pilot suite last ran with **156 passed, 1 warning** on 18 December 2026. No QQQ Pilot test calls Alpaca. One test checks that no live-trading endpoint or live switch exists.
 
-**Works now, with the keyless feeds (Binance for crypto, Yahoo for everything else):**
-dashboards, scanner, chart, analysis, risk cockpit, calendar (free feed), backtest,
-Monte Carlo, journal, settings, glossary, data quality, TradingView paper logging with
-manual fills, prediction training for symbols with enough history. All 31 symbols in
-`symbols.yaml` showed live prices on 14 December 2026.
+---
 
-**Optional better feeds:** MetaTrader 5 or Twelve Data for FX, metals, energy and
-indices; Alpaca or Finnhub for US stocks. Add a key and the app uses that source first,
-with Yahoo as the fallback. If every source is down, the symbol shows `NOT CONFIGURED`
-or `STALE` and no signals are produced.
+## Repository layout
 
-**TradingView:** chart links and manual fill logging work; there is no account link because
-TradingView offers no public paper-trading API. Some index and FX chart mappings are my best
-match and can be edited in `symbols.yaml` or `backend/tradingview.py`.
+```text
+.
+├─ backend/          PropDesk Python API and analysis code
+├─ frontend/         PropDesk web interface
+├─ tests/            PropDesk tests
+├─ docs/             PropDesk setup and feature guide
+├─ qqq_pilot/        Paper-only QQQ options bot (separate README and environment)
+├─ run.py            PropDesk launcher
+├─ config.yaml       PropDesk settings
+├─ symbols.yaml      PropDesk symbol list
+└─ README.md         This file
+```
 
-**Not verified by me:** FTMO's live rule page (I checked public sources on
-14 December 2026; confirm on FTMO's site before paying). Twelve Data, Finnhub and
-Alpaca endpoints were implemented from their official docs but could not be tested here
-without keys. The Yahoo feed was tested here for all 31 symbols; it is unofficial, so a
-provider change can break it. X collection was not tested because no bearer token was
-supplied.
+## Security and limits
 
-**History download (`fetch_long_history.py`):**
-- Crypto H1: Binance paginates up to 200,000 closed H1 candles and rebuilds H4.
-- FX, metals, oil and indices H1: Dukascopy serves up to 13 years of hourly candles. Files are
-  cached under `data/dukascopy_cache` and merged into the Parquet store. Prices use the
-  instrument's own decimals (3 for oil and indices).
-- Stocks H1: Yahoo free 1-hour bars are limited to about one year (3,481 candles), so stock
-  symbols still have only about one year of H1. Connect MT5 or import a `SYMBOL_H1.csv`
-  archive for longer stock history.
-- Daily D1: Yahoo range `10y` stores true daily candles for about 10 years for all symbols.
-  (`range=max` returns monthly bars, so it is not used.)
-- Settings has a History coverage table (rows, years, source, 5+ years flag per symbol and
-  timeframe), one button to download the longest history each source allows, and a CSV rescan
-  button. H1 imports rebuild H4 when H4 is shorter, so old bars get market states.
-- Gaps are reported, never filled.
-
-**Not implemented (stated honestly):**
-- Paid tick history and full-depth order book archives. Dukascopy hourly candles are implemented for FX, metals, oil and indices.
-- Full historical economic-calendar data, so the news filter cannot be applied in
-  backtests. The backtest says so in its notes.
-- FinBERT runs only if `transformers` and `torch` are installed. Otherwise a small
-  finance lexicon is used and labelled as such.
-- Reconstruction of the midnight balance from MT5 deal history after the app was closed
-  at reset. Enter it manually in the risk cockpit.
-- X cashtag search uses recent search (last 7 days); no historical buys are made.
-
-**Validation gate:** every symbol starts as `WATCH ONLY`. The steps are:
-1. Check the data is clean and fresh (no STALE, MISMATCHED or NOT CONFIGURED feed).
-2. Run the default backtest for ALL strategies on the longest stored history. It uses the same
-   strategy code as live, closed candles only, next-open fills, spread, commission and slippage.
-   The oldest 70% is in-sample; the newest 30% is out-of-sample. The run saves its evidence
-   (bars, first and last date, costs, run time, run date) with the gate result.
-3. The symbol becomes `VALIDATED` only when the out-of-sample result has at least 100 trades,
-   positive expectancy after costs and a profit factor of at least 1.2. Otherwise it stays
-   `WATCH ONLY`.
-4. The most recent 2 years are reserved as a holdout for strategy D and are never used for
-   tuning. Validation shows in-sample, out-of-sample and holdout side by side, each with the
-   95% range.
-5. A hash of all strategy settings is saved with each gate run. If any strategy setting
-   changes, the status resets to `NO GATE RUN`.
-6. Costs (spread, slippage, commission) are editable per symbol in Settings with a verified
-   tick that you set yourself. A stress run at costs x1.5 shows whether strategy D survives.
-7. A signal becomes `ACTIONABLE` only when the symbol is `VALIDATED`, a trained model shows
-   out-of-sample edge on its walk-forward gate, and all filters and risk rules pass. Anything
-   else is `WATCH ONLY` or `BLOCKED` with the exact reason and numbers shown.
-Single-strategy and custom-option runs are STUDY ONLY and never update the gate. The Validation
-page shows every requirement as pass/fail with the actual value and target, the tested window,
-whether history changed since the run, and the model-edge result. The Today page shows the
-strategy D challenge simulator in plain English, and the Journal page shows the paper vs
-backtest scoreboard updated weekly.
-
-Strategy A and D are enabled by default. Strategy B and C are disabled, and strategy A is
-study-only. The `ALL` gate run uses only enabled strategies.
-
-## 6. Security
-
-- Local-only bind, Host/Origin checks, strict input validation.
-- No secrets in the frontend, logs or commits. `.env` is gitignored.
-- `pip-audit` and `npm audit` are run as documented in `SECURITY.md`.
-- The app is analysis software, not financial advice, and promises no profit.
+- This repository is local-first. PropDesk binds to `127.0.0.1` and checks request origins.
+- Secrets belong in `.env` only. `.env` is ignored by Git. Do not paste keys into issues, chat or commits.
+- PropDesk never places orders. QQQ Pilot uses Alpaca Paper Trading only.
+- Keyless Yahoo Finance data is unofficial and can lag or change. Missing or stale data must show a visible warning, not invented prices.
+- QQQ Pilot uses partial IEX bars and indicative option quotes. Results are paper simulations, not live-execution evidence.
+- No part of this repository is financial advice.

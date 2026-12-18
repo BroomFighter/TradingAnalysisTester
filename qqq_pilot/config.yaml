@@ -1,0 +1,54 @@
+# QQQ Pilot settings. All percentages are fractions of the option premium,
+# except risk, max cost and daily loss, which are fractions of account equity.
+# Every default comes from the build specification. Invalid combinations are rejected on start.
+session:
+  first_entry_minutes_after_open: 15
+  last_entry_minutes_before_close: 45
+  flatten_minutes_before_close: 20
+  expiration_day_open_cutoff_minutes_before_close: 30
+  expiration_day_flatten_minutes_before_close: 35
+entries:
+  cooldown_after_stop_minutes: 5
+  max_trades_per_day: 6
+  max_consecutive_losses: 3
+  min_distance_pct: 0.0
+  stacked_emas: false
+contract:
+  min_dte: 1
+  max_dte: 7
+  max_spread_pct: 0.08
+  max_spread_dollars: 0.10
+  min_mid: 0.50
+  max_mid: 10.00
+sizing:
+  risk_pct: 0.0025
+  max_contracts: 5
+  max_cost_pct: 0.03
+  slippage_allowance: 0.02
+orders:
+  entry_limit_buffer: 0.01
+  entry_timeout_seconds: 20
+  exit_reprice_seconds: 3
+  exit_reprices_before_market: 3
+  poll_interval_seconds: 0.25
+  cancel_confirm_timeout_seconds: 10
+  exit_fill_timeout_seconds: 15
+  broker_stop_replace_min_seconds: 5
+  broker_stop_check_seconds: 1
+exits:
+  stop_loss_pct: 0.25
+  profit_lock_trigger_pct: 0.20
+  profit_lock_floor_pct: 0.05
+  trail_activation_pct: 0.30
+  trail_distance_pct: 0.12
+  max_hold_minutes: 60
+data:
+  stale_quote_warning_seconds: 30
+  stale_quote_exit_seconds: 90
+risk:
+  daily_loss_limit_pct: 0.01
+safety:
+  broker_stop_on: true
+  require_broker_stop: false
+  orphan_policy: flatten
+  reconcile_seconds: 10

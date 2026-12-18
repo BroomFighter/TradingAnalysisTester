@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>QQQ Pilot - Paper Options Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lightweight-charts/5.4.0/lightweight-charts.standalone.production.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <form id="auth-form" class="auth-card" autocomplete="off">
+      <div class="brand-mark" aria-hidden="true">QP</div>
+      <h1>QQQ Pilot</h1>
+      <p class="muted">Paper-only QQQ options bot. No real money, no live trading.</p>
+      <label for="token-input">Dashboard token</label>
+      <input id="token-input" name="token" type="password" required minlength="8" autocomplete="off" placeholder="DASHBOARD_TOKEN from your .env">
+      <button type="submit" class="btn primary">Unlock dashboard</button>
+      <p id="auth-error" class="error-text" role="alert" hidden></p>
+      <p class="small muted">The token stays in this browser tab only. It is sent as <code>Authorization: Bearer ...</code>. Alpaca API keys are never sent to this page.</p>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark small" aria-hidden="true">QP</span>
+        <div>
+          <strong>QQQ Pilot</strong>
+          <span class="paper-badge">PAPER ONLY</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="theme-toggle" type="button" class="btn ghost small-btn">Light theme</button>
+        <button id="logout-btn" type="button" class="btn ghost small-btn">Lock</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Dashboard pages">
+      <button type="button" class="tab active" data-view="live">Live</button>
+      <button type="button" class="tab" data-view="trades">Trades</button>
+      <button type="button" class="tab" data-view="signals">Signals</button>
+      <button type="button" class="tab" data-view="learn">Learn</button>
+    </nav>
+
+    <main id="main-content">
+      <div id="banner" class="banner" role="status" hidden></div>
+      <section id="view-live" class="view"></section>
+      <section id="view-trades" class="view" hidden></section>
+      <section id="view-trade-detail" class="view" hidden></section>
+      <section id="view-signals" class="view" hidden></section>
+      <section id="view-learn" class="view" hidden></section>
+    </main>
+
+    <footer class="footer">
+      <p>Paper trading learning exercise only. Nothing here is evidence that these rules make money.</p>
+      <p>QQQ bars: IEX (part of market volume). Option quotes: indicative (approximate, delayed). Not OPRA.</p>
+    </footer>
+  </div>
+
+  <noscript>
+    <p class="auth-screen">QQQ Pilot needs JavaScript to show the dashboard. The JSON API still works with your bearer token.</p>
+  </noscript>
+</body>
+</html>
