@@ -33,6 +33,7 @@ export default function Backtest({
   setSymbol: (s: string) => void;
 }) {
   const [symbols, setSymbols] = useState<string[]>([]);
+  const [catalog, setCatalog] = useState<Json | null>(null);
   const [result, setResult] = useState<Json | null>(null);
   const [mc, setMc] = useState<Json | null>(null);
   const [busy, setBusy] = useState(false);
@@ -71,6 +72,7 @@ export default function Backtest({
       .get<Json>("/api/watchlist")
       .then((d) => setSymbols(d.symbols.map((s: Json) => s.name)))
       .catch(() => undefined);
+    api.get<Json>("/api/strategies").then(setCatalog).catch(() => undefined);
   }, []);
 
   async function run() {
@@ -153,11 +155,14 @@ export default function Backtest({
               ))}
             </select>
             <select value={strategy} onChange={(e) => setStrategy(e.target.value)}>
-              <option value="ALL">All strategies (gate)</option>
-              <option value="A">A · Trend pullback (study)</option>
-              <option value="B">B · Breakout and retest (study)</option>
-              <option value="C">C · Range reversion (study)</option>
-              <option value="D">D · Daily trend following (study)</option>
+              <option value="ALL">
+                All enabled strategies (gate){catalog?.all_uses?.length ? ` — ${catalog.all_uses.join(" + ")}` : ""}
+              </option>
+              {(catalog?.strategies || []).map((s: Json) => (
+                <option key={s.code} value={s.code} disabled={!s.enabled}>
+                  {s.code} · {s.name}{s.enabled ? " (study)" : " (disabled)"}
+                </option>
+              ))}
             </select>
             <select value={limit} onChange={(e) => setLimit(Number(e.target.value))}
                     title="Gate runs always use the longest stored H1. This limit applies to study runs only.">
@@ -300,8 +305,59 @@ export default function Backtest({
                 {result.evidence.costs?.slippage_ticks} ticks, commission{" "}
                 {result.evidence.costs?.commission_mode} ({result.evidence.costs?.commission_value}).
                 Run at {dubaiTime(result.evidence.run_at)}.
+                {result.evidence.strategy_settings_hash && (
+                  <> Settings hash {String(result.evidence.strategy_settings_hash).slice(0, 12)}…</>
+                )}
               </p>
             )}
+            {result.d_holdout && (
+              <div>
+                <h4>Strategy D: in-sample vs out-of-sample vs {result.d_holdout.holdout_years || 2}-year holdout</h4>
+                <p className="hint">{result.d_holdout.reason}</p>
+                <div className="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>Segment</th><th>Trades</th><th>Expectancy</th><th>95% range</th><th>PF</th><th>Win rate</th></tr>
+                    </thead>
+                    <tbody>
+                      {(["in_sample", "out_of_sample", "holdout"] as const).map((key) => {
+                        const seg = result.d_holdout[key] || {};
+                        const boot = seg.bootstrap || {};
+                        const label = key === "in_sample" ? "In-sample" : key === "out_of_sample" ? "Out-of-sample" : "Holdout (last 2 years)";
+                        return (
+                          <tr key={key}>
+                            <td><b>{label}</b></td>
+                            <td>{seg.trades ?? 0}</td>
+                            <td><RValue r={seg.expectancy_r ?? 0} /></td>
+                            <td>{boot.low !== undefined ? `${Number(boot.low).toFixed(2)}R to ${Number(boot.high).toFixed(2)}R` : "—"}</td>
+                            <td>{fmt(seg.profit_factor ?? 0, 2)}</td>
+                            <td>{fmt((seg.win_rate || 0) * 100, 1)}%</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+            {(() => {
+              const stress = result.stress || validation?.stress;
+              if (!stress) return null;
+              const after = stress.d_after || {};
+              const before = stress.d_before || {};
+              const boot = after.bootstrap || {};
+              return (
+                <div className="notice">
+                  <b>Cost stress run (costs x{stress.cost_multiplier}, study only):</b>{" "}
+                  D survives: <b>{stress.d_survives ? "YES" : "NO"}</b>. D out-of-sample expectancy{" "}
+                  {fmt(before.expectancy_r ?? 0, 2)}R before and {fmt(after.expectancy_r ?? 0, 2)}R after{" "}
+                  (95% range {fmt(boot.low ?? 0, 2)}R to {fmt(boot.high ?? 0, 2)}R), {" "}
+                  PF {fmt(after.profit_factor ?? 0, 2)}, trades {after.trades ?? 0}. The full gate survives:{" "}
+                  {stress.gate_survives ? "YES" : "NO"}.
+                  <div className="hint">{stress.d_rule}</div>
+                </div>
+              );
+            })()}
             {validation?.checks?.length > 0 && (
               <div className="checks">
                 <p className="hint">

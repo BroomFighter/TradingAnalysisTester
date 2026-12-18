@@ -269,7 +269,7 @@ symbols:
     commission_mode: per_lot
     commission_value: 3.5
     costs_verified: false
-    dukascopy: "LIGHT.CMD/USD"
+    dukascopy: "LIGHTCMDUSD"
 
   - name: US30
     market: indices
@@ -291,7 +291,7 @@ symbols:
     commission_mode: per_lot
     commission_value: 0.0
     costs_verified: false
-    dukascopy: "USA30.IDX/USD"
+    dukascopy: "USA30IDXUSD"
 
   - name: NAS100
     market: indices
@@ -313,7 +313,7 @@ symbols:
     commission_mode: per_lot
     commission_value: 0.0
     costs_verified: false
-    dukascopy: "USATECH.IDX/USD"
+    dukascopy: "USATECHIDXUSD"
 
   - name: SPX500
     market: indices
@@ -335,7 +335,7 @@ symbols:
     commission_mode: per_lot
     commission_value: 0.0
     costs_verified: false
-    dukascopy: "USA500.IDX/USD"
+    dukascopy: "USA500IDXUSD"
 
   - name: GER40
     market: indices
@@ -358,7 +358,7 @@ symbols:
     commission_mode: per_lot
     commission_value: 0.0
     costs_verified: false
-    dukascopy: "DEU.IDX/EUR"
+    dukascopy: "DEUIDXEUR"
 
   - name: BTC
     market: crypto

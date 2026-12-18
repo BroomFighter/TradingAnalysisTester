@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 from backend.backtest.metrics import bootstrap_mean_ci
+from backend.config import strategy_settings_hash
 
 MODEL_MIN_LABELLED = 120
 MODEL_MIN_TEST_ROWS = 300
@@ -136,14 +137,19 @@ def build_validation_view(cfg, db, prediction, store, symbol: str,
     """One symbol: gate checklist, evidence window and model-edge result."""
     spec = cfg.symbol(symbol)
     saved = db.get_setting(f"validation:{symbol}") or {}
+    current_hash = strategy_settings_hash(cfg)
+    stored_hash = (saved.get("strategy_settings_hash")
+                   or (saved.get("evidence") or {}).get("strategy_settings_hash"))
+    settings_changed = bool(saved) and stored_hash != current_hash
     if h1 is None:
         h1 = store.load(symbol, "H1")
     bars = int(len(h1)) if h1 is not None else 0
     first = h1["time"].iloc[0] if bars else None
     last = h1["time"].iloc[-1] if bars else None
-    checks = gate_checks(saved, cfg)
-    gate_ok = bool(saved) and all(c["passes"] for c in checks)
-    if not saved:
+    effective_saved = {} if settings_changed else saved
+    checks = gate_checks(effective_saved, cfg)
+    gate_ok = bool(effective_saved) and all(c["passes"] for c in checks)
+    if not saved or settings_changed:
         status = "NO GATE RUN"
     else:
         status = "VALIDATED" if gate_ok else "WATCH ONLY"
@@ -152,7 +158,11 @@ def build_validation_view(cfg, db, prediction, store, symbol: str,
     history_changed = False
     needs_rerun = True
     rerun_note = "No gate run yet."
-    if saved and not evidence:
+    if settings_changed:
+        needs_rerun = True
+        rerun_note = ("Strategy settings changed since the last gate run (settings hash "
+                      "mismatch). Status reset to NO GATE RUN. Run the gate again.")
+    elif saved and not evidence:
         rerun_note = ("This gate run has no saved evidence. Re-run the gate to save "
                       "the bars, dates, costs and run time.")
     elif saved and evidence:
@@ -177,28 +187,39 @@ def build_validation_view(cfg, db, prediction, store, symbol: str,
         tested = "unknown (re-run the gate to save evidence)"
         last_run = saved.get("run_at")
         evidence_dict = None
+    d_holdout = saved.get("d_holdout") or evidence.get("d_holdout") or None
+    stress = saved.get("stress") or None
     model = model_summary(prediction.report(symbol, "signal") if prediction else None)
     all_checks = checks + [model["check"]]
     can_be_actionable = bool(status == "VALIDATED" and model["edge"])
-    traffic = verdict_for(status, saved.get("expectancy_r") if saved else None,
-                          saved.get("out_of_sample_trades") if saved else None)
+    traffic = verdict_for(status, effective_saved.get("expectancy_r") if effective_saved else None,
+                          effective_saved.get("out_of_sample_trades") if effective_saved else None)
     return {
         "symbol": symbol.upper(), "market": spec.market,
         "gate": {
             "status": status,
-            "note": ("Out-of-sample results meet the gate." if gate_ok else
-                     ("No gate run yet." if not saved else
-                      "Out-of-sample results do not meet the gate.")),
+            "note": ("Strategy settings changed since the last gate run. Status reset to "
+                     "NO GATE RUN. Run the gate again." if settings_changed else
+                     ("Out-of-sample results meet the gate." if gate_ok else
+                      ("No gate run yet." if not saved else
+                       "Out-of-sample results do not meet the gate."))),
             "checks": checks,
             "evidence": evidence_dict,
             "tested": tested,
             "last_run": last_run,
+            "settings_changed": settings_changed,
+            "settings_hash": current_hash,
+            "saved_settings_hash": stored_hash,
+            "d_holdout": d_holdout,
+            "stress": stress,
         },
         "model": model,
         "checks": all_checks,
         "traffic_light": traffic,
         "verdict": traffic,
-        "bootstrap": saved.get("bootstrap") if saved else None,
+        "bootstrap": effective_saved.get("bootstrap") if effective_saved else None,
+        "d_holdout": d_holdout,
+        "stress": stress,
         "can_be_actionable": can_be_actionable,
         "history": {
             "bars": bars,

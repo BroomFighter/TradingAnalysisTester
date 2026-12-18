@@ -85,6 +85,18 @@ CREATE TABLE IF NOT EXISTS model_runs (
     created_at TEXT NOT NULL, version TEXT NOT NULL, metrics TEXT NOT NULL,
     edge INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS research_sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+    title TEXT NOT NULL, symbol TEXT NOT NULL, symbols TEXT NOT NULL,
+    skill TEXT NOT NULL, skill_label TEXT NOT NULL, mode TEXT NOT NULL,
+    question TEXT, payload TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS research_memory (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT NOT NULL, symbol TEXT NOT NULL,
+    view TEXT, note TEXT, price_at_save REAL, source_session_id INTEGER
+);
 """
 
 
@@ -117,6 +129,15 @@ class Database:
         if "partial_pnl" not in cols:
             self.conn.execute(
                 "ALTER TABLE paper_trades ADD COLUMN partial_pnl REAL DEFAULT 0")
+        if "planned_entry" not in cols:
+            self.conn.execute(
+                "ALTER TABLE paper_trades ADD COLUMN planned_entry REAL")
+        if "partial_cost" not in cols:
+            self.conn.execute(
+                "ALTER TABLE paper_trades ADD COLUMN partial_cost REAL DEFAULT 0")
+        if "cost_total" not in cols:
+            self.conn.execute(
+                "ALTER TABLE paper_trades ADD COLUMN cost_total REAL DEFAULT 0")
         journal_cols = {row["name"] for row in self.conn.execute("PRAGMA table_info(journal)")}
         if "venue" not in journal_cols:
             self.conn.execute("ALTER TABLE journal ADD COLUMN venue TEXT DEFAULT 'propdesk'")

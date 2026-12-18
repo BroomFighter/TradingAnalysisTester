@@ -23,6 +23,11 @@ STRATEGY_NAMES = {
     "D": "Daily trend following",
 }
 
+STRATEGY_SECTIONS = {
+    "A": "trend_pullback", "B": "breakout_retest",
+    "C": "range_reversion", "D": "daily_trend",
+}
+
 _NP_COLS = ("open", "high", "low", "close", "atr", "rsi", "adx",
             "ema20", "ema50", "bb_up", "bb_mid", "bb_low")
 
@@ -178,9 +183,34 @@ def _base(signal_kwargs: dict) -> Signal:
     return Signal(**signal_kwargs)
 
 
+_STRATEGY_SECTIONS = {
+    "A": "trend_pullback", "B": "breakout_retest",
+    "C": "range_reversion", "D": "daily_trend",
+}
+
+
+def strategy_enabled(cfg: dict, code: str) -> bool:
+    """Read the enabled flag for strategy A, B, C or D."""
+    section = (cfg.get("strategy") or {}).get(_STRATEGY_SECTIONS.get(code, "")) or {}
+    return bool(section.get("enabled", True))
+
+
+def enabled_strategy_codes(cfg: dict) -> list[str]:
+    """Enabled strategy codes in order. ALL uses only these strategies."""
+    return [code for code in ("A", "B", "C", "D") if strategy_enabled(cfg, code)]
+
+
+def filter_enabled_signals(signals: list[Signal], cfg: dict) -> list[Signal]:
+    """Drop signals from disabled strategies (used by the ALL gate run)."""
+    allowed = set(enabled_strategy_codes(cfg))
+    return [sig for sig in signals if sig.strategy in allowed]
+
+
 def detect_trend_pullback(h1: pd.DataFrame, h4: pd.DataFrame, i: int, cfg: dict,
                           symbol: str, market: str) -> Signal | None:
     s = cfg["strategy"]["trend_pullback"]
+    if not bool(s.get("enabled", True)):
+        return None
     lookback = int(s["pullback_lookback"])
     if i < 210 or i < lookback + 2:
         return None
@@ -285,6 +315,8 @@ def detect_trend_pullback(h1: pd.DataFrame, h4: pd.DataFrame, i: int, cfg: dict,
 def detect_breakout_retest(h1: pd.DataFrame, h4: pd.DataFrame, i: int, cfg: dict,
                            symbol: str, market: str) -> Signal | None:
     s = cfg["strategy"]["breakout_retest"]
+    if not bool(s.get("enabled", True)):
+        return None
     look = int(s["level_lookback"])
     window = int(s["retest_window"])
     if i < max(look + window + 2, 210):
@@ -401,6 +433,8 @@ def detect_breakout_retest(h1: pd.DataFrame, h4: pd.DataFrame, i: int, cfg: dict
 def detect_range_reversion(h1: pd.DataFrame, h4: pd.DataFrame, i: int, cfg: dict,
                            symbol: str, market: str) -> Signal | None:
     s = cfg["strategy"]["range_reversion"]
+    if not bool(s.get("enabled", True)):
+        return None
     if i < 210:
         return None
     a = _arrays(h1)

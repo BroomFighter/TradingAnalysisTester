@@ -8,7 +8,7 @@ from datetime import datetime
 from typing import Any
 
 from backend.alerts import AlertService
-from backend.backtest.engine import Backtester
+from backend.backtest.engine import Backtester, stress_survival
 from backend.backtest.montecarlo import simulate_challenge
 from backend.calendar import CalendarService
 from backend.config import AppConfig
@@ -43,6 +43,9 @@ class Services:
         self.x = XService(cfg, self.db)
         self.signals = SignalService(cfg, self.db, self.market, self.calendar,
                                      self.prediction, self.paper, self.alerts, self.profile)
+        from backend.research_desk import ResearchDesk
+
+        self.research_desk = ResearchDesk(self)
         self._tasks: list[asyncio.Task] = []
         self.briefing: dict | None = None
         self.briefing_day: str | None = None
@@ -266,11 +269,15 @@ class Services:
         }
         from backend.validation import pooled_gate
 
+        stale = {r["symbol"] for r in rows
+                 if (r.get("gate") or {}).get("settings_changed")
+                 or (r.get("gate") or {}).get("status") == "NO GATE RUN"}
         pooled_rows = []
         for name in names:
             if name not in self.cfg.symbols:
                 continue
-            saved_trades = self.db.get_setting(f"validation_trades:{name}") or []
+            saved_trades = [] if name in stale else (
+                self.db.get_setting(f"validation_trades:{name}") or [])
             pooled_rows.append({"symbol": name, "market": self.cfg.symbol(name).market,
                                 "trades": saved_trades})
         pooled = pooled_gate(pooled_rows)
@@ -363,18 +370,21 @@ class Services:
         return _rate_frame_for(self.cfg, self.market.registry.store, symbol)
 
     def update_costs(self, symbol: str, spread_ticks: int, slippage_ticks: int,
-                     commission_mode: str, commission_value: float) -> dict:
+                     commission_mode: str, commission_value: float,
+                     verified: bool = False) -> dict:
         from backend.config import symbol_costs, update_symbol_costs
 
         target = update_symbol_costs(symbol, int(spread_ticks), int(slippage_ticks),
-                                     commission_mode, float(commission_value))
+                                     commission_mode, float(commission_value),
+                                     verified=bool(verified))
         spec = self.cfg.symbol(target["name"])
         spec.spread_ticks = int(target["spread_ticks"])
         spec.slippage_ticks = int(target["slippage_ticks"])
         spec.commission_mode = target["commission_mode"]
         spec.commission_value = float(target["commission_value"])
-        spec.costs_verified = True
-        return {"symbol": symbol.upper(), "costs": symbol_costs(self.cfg)}
+        spec.costs_verified = bool(target["costs_verified"])
+        return {"symbol": symbol.upper(), "costs": symbol_costs(self.cfg),
+                "verified": bool(target["costs_verified"])}
 
     def start_backtest_job(self, symbol: str, payload: dict) -> dict:
         """Run a backtest in a thread and report a real progress value."""
@@ -433,15 +443,80 @@ class Services:
             {"name": "Signals must pass the validation gate before ACTIONABLE",
              "passes": True},
         ]
+        d_rows = []
+        for name in self.cfg.symbols:
+            row = self.db.get_setting(f"d_challenge:{name}")
+            if row:
+                d_rows.append(row)
         out = build_today(
             risk=risk, signals=self.signals.current, events=events,
             no_trade=self.signals.no_trade, checklist=checklist,
             now_dubai=now_utc().astimezone(self._dubai()).strftime("%H:%M"),
+            d_challenge=d_rows,
         )
         out["execution"] = self.execution_snapshot()
         out["risk"] = risk
         out["events"] = events[:5]
         return out
+
+    def _stress_summary(self, symbol: str, spec, profile, h1_used, h4_used,
+                        result) -> dict:
+        """Run the same gate with costs x1.5 and check whether strategy D survives."""
+        multiplier = float(self.cfg.backtest.get("cost_stress_multiplier", 1.5) or 1.5)
+        stress_bt = Backtester(self.cfg, spec, profile, strategy="ALL",
+                               rate_frame=self.rate_frame_for(symbol),
+                               cost_multiplier=multiplier)
+        stress_res = stress_bt.run(h1_used, h4_used)
+        d_before = (result.d_holdout or {}).get("out_of_sample") or {}
+        d_after = (stress_res.d_holdout or {}).get("out_of_sample") or {}
+        min_pf = float(self.cfg.predict["min_profit_factor"])
+        survives = stress_survival(d_before, d_after, min_pf)
+        gate_checks = stress_res.validation.get("checks") or []
+        gate_survives = bool(gate_checks) and all(c["passes"] for c in gate_checks)
+
+        def pick(seg: dict) -> dict:
+            return {k: seg.get(k) for k in (
+                "trades", "expectancy_r", "profit_factor", "win_rate", "bootstrap",
+                "profit_factor", "max_drawdown_r")}
+
+        return {
+            "cost_multiplier": multiplier,
+            "costs": stress_res.evidence.get("costs"),
+            "d_before": pick(d_before),
+            "d_after": pick(d_after),
+            "d_holdout_after": pick((stress_res.d_holdout or {}).get("holdout") or {}),
+            "d_survives": survives,
+            "d_rule": ("D survives when its out-of-sample trades have expectancy above 0R, "
+                       "profit factor at least "
+                       f"{min_pf:.2f} and the low end of the 95% average R range above 0R "
+                       f"after costs x{multiplier:g}."),
+            "gate_survives": gate_survives,
+            "gate_checks": gate_checks,
+            "run_at": now_utc().isoformat(),
+        }
+
+    def _save_d_challenge(self, symbol: str, profile, result) -> None:
+        """Run and save the strategy D challenge simulator for one symbol."""
+        d_trades = [t for t in result.trades if t.strategy == "D"]
+        risk_pct = float(self.cfg.risk["risk_pct_per_trade"])
+        runs = int(self.cfg.backtest.get("monte_carlo_runs", 10000) or 10000)
+        initial = float(self.paper.state().initial_balance)
+        sim = simulate_challenge(d_trades, profile, initial=initial,
+                                 risk_levels=(risk_pct,), runs=runs, max_days=252)
+        row = {
+            "symbol": symbol.upper(), "strategy": "D", "risk_pct": risk_pct,
+            "trades": len(d_trades), "simulation": sim,
+            "holdout_start": (result.d_holdout or {}).get("holdout_start"),
+            "updated_at": now_utc().isoformat(),
+            "note": ("ESTIMATE ONLY. Whole trading days of strategy D trades are resampled. "
+                     "It does not change the validation gate."),
+        }
+        self.db.set_setting(f"d_challenge:{symbol}", row)
+
+    def scoreboard(self, symbols: list[str] | None = None) -> dict:
+        from backend.scoreboard import build_scoreboard
+
+        return build_scoreboard(self.cfg, self.db, symbols)
 
     def run_backtest(self, symbol: str, strategy: str = "ALL", profile_key: str | None = None,
                      limit: int = 4000, options: dict | None = None,
@@ -476,6 +551,12 @@ class Services:
                 f"Gate run uses the longest stored H1: {len(h1_used)} bars. "
                 "The requested candle limit is used for study runs only."
             )
+        if bt.default_options and result.strategy == "ALL" and not result.study_only:
+            stress = self._stress_summary(symbol, spec, profile, h1_used, h4_used, result)
+            result.stress = stress
+            result.validation = dict(result.validation)
+            result.validation["stress"] = stress
+            self._save_d_challenge(symbol, profile, result)
         out = result.to_dict()
         if bt.default_options and result.strategy == "ALL" and not result.study_only:
             self.db.set_setting(f"validation:{symbol}", result.validation)

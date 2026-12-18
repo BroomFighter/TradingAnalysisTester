@@ -2,8 +2,58 @@
 from __future__ import annotations
 
 
+def d_challenge_summary(rows: list[dict] | None) -> dict:
+    """Plain-English challenge simulator lines for strategy D, one per symbol."""
+    items: list[dict] = []
+    for row in rows or []:
+        symbol = str(row.get("symbol") or "?")
+        sim = row.get("simulation") or {}
+        levels = sim.get("levels") or []
+        level = next((lv for lv in levels if abs(float(lv.get("risk_pct", 0))
+                                                - float(row.get("risk_pct") or 0)) < 1e-9),
+                     levels[0] if levels else None)
+        trades = row.get("trades")
+        if trades is None:
+            trades = sim.get("source_trades", 0)
+        max_days = sim.get("max_days", 252)
+        months = round(float(max_days) / 21.0, 0)
+        if not trades or not level:
+            plain = (f"{symbol}: strategy D made no trades in the stored history, "
+                     "so there is no challenge estimate.")
+            items.append({"symbol": symbol, "trades": trades or 0,
+                          "pass_pct": None, "expected_months": None, "plain": plain})
+            continue
+        pass_pct = float(level.get("pass_pct") or 0.0)
+        daily = float(level.get("daily_breach_pct") or 0.0)
+        maximum = float(level.get("max_breach_pct") or 0.0)
+        months_to_pass = level.get("expected_months")
+        if months_to_pass is not None:
+            time_text = f"When it passes, it takes about {months_to_pass:.1f} months."
+        else:
+            time_text = "No run reached +10% inside the test window."
+        plain = (
+            f"{symbol}: {pass_pct:.1f}% chance to reach +10% before breaching the daily "
+            f"loss ({daily:.1f}% chance) or maximum loss ({maximum:.1f}% chance). "
+            f"{time_text} Estimate from {int(trades)} strategy D trades at "
+            f"{float(level.get('risk_pct') or 0):g}% risk per trade, inside {months:.0f} months."
+        )
+        items.append({
+            "symbol": symbol, "trades": int(trades), "risk_pct": level.get("risk_pct"),
+            "pass_pct": pass_pct, "daily_breach_pct": daily,
+            "max_breach_pct": maximum, "neither_pct": level.get("neither_pct"),
+            "expected_months": months_to_pass, "plain": plain,
+        })
+    return {
+        "rows": items,
+        "note": ("ESTIMATE ONLY. The simulator resamples whole trading days of strategy D "
+                 "trades. It is not a promise and does not change the validation gate. "
+                 "A challenge fee is a cost you can lose."),
+    }
+
+
 def build_today(*, risk: dict, signals: list[dict], events: list[dict],
-                no_trade: dict, checklist: list[dict], now_dubai: str) -> dict:
+                no_trade: dict, checklist: list[dict], now_dubai: str,
+                d_challenge: list[dict] | None = None) -> dict:
     """Build the home-screen summary in plain English."""
     account = risk.get("account") or {}
     limits = risk.get("limits") or {}
@@ -74,4 +124,5 @@ def build_today(*, risk: dict, signals: list[dict], events: list[dict],
         "checklist": checklist or [],
         "feed": feed[:12],
         "now_dubai": now_dubai,
+        "d_challenge": d_challenge_summary(d_challenge),
     }

@@ -1,0 +1,144 @@
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+EURUSD {'trades': 329, 'expectancy': 0.0467, 'pf': 1.093, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.0953, 'bootstrap_high': 0.1882, 'excluded_end_of_data': 0, 'stats_trades': 1153, 'run_seconds': 6.61, 'bars': 87026}
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+GBPUSD {'trades': 340, 'expectancy': -0.0499, 'pf': 0.902, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.1756, 'bootstrap_high': 0.0747, 'excluded_end_of_data': 0, 'stats_trades': 1165, 'run_seconds': 5.9, 'bars': 87022}
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+USDJPY {'trades': 307, 'expectancy': -0.1051, 'pf': 0.801, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.2351, 'bootstrap_high': 0.0269, 'excluded_end_of_data': 1, 'stats_trades': 999, 'run_seconds': 4.85, 'bars': 82226}
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+AUDUSD {'trades': 310, 'expectancy': -0.1214, 'pf': 0.77, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.2448, 'bootstrap_high': 0.0037, 'excluded_end_of_data': 1, 'stats_trades': 1043, 'run_seconds': 4.32, 'bars': 84867}
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+USDCAD {'trades': 357, 'expectancy': -0.0856, 'pf': 0.828, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.1972, 'bootstrap_high': 0.0319, 'excluded_end_of_data': 1, 'stats_trades': 1178, 'run_seconds': 5.28, 'bars': 86983}
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+USDCHF {'trades': 363, 'expectancy': -0.0409, 'pf': 0.919, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.1631, 'bootstrap_high': 0.0865, 'excluded_end_of_data': 1, 'stats_trades': 1142, 'run_seconds': 5.62, 'bars': 86978}
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+NZDUSD {'trades': 293, 'expectancy': -0.1283, 'pf': 0.75, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.2492, 'bootstrap_high': 0.0011, 'excluded_end_of_data': 1, 'stats_trades': 1034, 'run_seconds': 4.48, 'bars': 86974}
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+EURJPY {'trades': 333, 'expectancy': 0.0085, 'pf': 1.019, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.1119, 'bootstrap_high': 0.131, 'excluded_end_of_data': 0, 'stats_trades': 1068, 'run_seconds': 5.32, 'bars': 86983}
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+GBPJPY {'trades': 354, 'expectancy': -0.0746, 'pf': 0.848, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.1883, 'bootstrap_high': 0.0459, 'excluded_end_of_data': 1, 'stats_trades': 1120, 'run_seconds': 4.59, 'bars': 86981}
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+XAUUSD {'trades': 333, 'expectancy': 0.2535, 'pf': 1.563, 'validation': 'VALIDATED', 'bootstrap_low': 0.1079, 'bootstrap_high': 0.3982, 'excluded_end_of_data': 1, 'stats_trades': 1087, 'run_seconds': 4.39, 'bars': 81873}
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+XAGUSD {'trades': 342, 'expectancy': -0.0063, 'pf': 0.976, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.1298, 'bootstrap_high': 0.1283, 'excluded_end_of_data': 0, 'stats_trades': 745, 'run_seconds': 4.79, 'bars': 82692}
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+USOIL {'trades': 362, 'expectancy': -0.1521, 'pf': 0.708, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.2625, 'bootstrap_high': -0.0356, 'excluded_end_of_data': 1, 'stats_trades': 1149, 'run_seconds': 4.37, 'bars': 80544}
+US30 {'trades': 310, 'expectancy': 0.0014, 'pf': 1.004, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.1315, 'bootstrap_high': 0.1385, 'excluded_end_of_data': 1, 'stats_trades': 957, 'run_seconds': 3.25, 'bars': 71105}
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+NAS100 {'trades': 349, 'expectancy': 0.0642, 'pf': 1.135, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.0723, 'bootstrap_high': 0.2022, 'excluded_end_of_data': 0, 'stats_trades': 1039, 'run_seconds': 3.5, 'bars': 73479}
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:108: UserWarning: Discarding nonzero nanoseconds in conversion.
+  is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+C:\Users\Anuk\Downloads\Stock analysis\backend\backtest\engine.py:110: UserWarning: Discarding nonzero nanoseconds in conversion.
+  if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+SPX500 {'trades': 331, 'expectancy': -0.044, 'pf': 0.912, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.1713, 'bootstrap_high': 0.0891, 'excluded_end_of_data': 1, 'stats_trades': 972, 'run_seconds': 3.94, 'bars': 73184}
+GER40 {'trades': 316, 'expectancy': 0.0835, 'pf': 1.191, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.0467, 'bootstrap_high': 0.2249, 'excluded_end_of_data': 0, 'stats_trades': 947, 'run_seconds': 3.16, 'bars': 69482}
+BTC {'trades': 363, 'expectancy': 0.0218, 'pf': 1.045, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.1029, 'bootstrap_high': 0.1463, 'excluded_end_of_data': 0, 'stats_trades': 1065, 'run_seconds': 5.08, 'bars': 81664}
+ETH {'trades': 349, 'expectancy': 0.018, 'pf': 1.038, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.1057, 'bootstrap_high': 0.1453, 'excluded_end_of_data': 0, 'stats_trades': 1115, 'run_seconds': 3.98, 'bars': 81664}
+SOL {'trades': 271, 'expectancy': -0.0978, 'pf': 0.82, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.2336, 'bootstrap_high': 0.0479, 'excluded_end_of_data': 1, 'stats_trades': 810, 'run_seconds': 2.23, 'bars': 55610}
+BNB {'trades': 374, 'expectancy': -0.0777, 'pf': 0.851, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.1932, 'bootstrap_high': 0.0411, 'excluded_end_of_data': 1, 'stats_trades': 1047, 'run_seconds': 4.2, 'bars': 79727}
+XRP {'trades': 312, 'expectancy': 0.0513, 'pf': 1.105, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.0928, 'bootstrap_high': 0.1959, 'excluded_end_of_data': 0, 'stats_trades': 923, 'run_seconds': 3.62, 'bars': 75460}
+AAPL {'trades': 19, 'expectancy': -0.0184, 'pf': 0.968, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.5457, 'bootstrap_high': 0.5825, 'excluded_end_of_data': 0, 'stats_trades': 39, 'run_seconds': 0.19, 'bars': 3481}
+MSFT {'trades': 15, 'expectancy': 0.081, 'pf': 1.163, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.5451, 'bootstrap_high': 0.7853, 'excluded_end_of_data': 0, 'stats_trades': 34, 'run_seconds': 0.15, 'bars': 3481}
+NVDA {'trades': 15, 'expectancy': 0.201, 'pf': 1.536, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.3527, 'bootstrap_high': 0.8257, 'excluded_end_of_data': 1, 'stats_trades': 39, 'run_seconds': 0.14, 'bars': 3481}
+AMZN {'trades': 19, 'expectancy': -0.7422, 'pf': 0.022, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.88, 'bootstrap_high': -0.576, 'excluded_end_of_data': 0, 'stats_trades': 38, 'run_seconds': 0.14, 'bars': 3481}
+GOOGL {'trades': 15, 'expectancy': 0.2075, 'pf': 1.632, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.3233, 'bootstrap_high': 0.8521, 'excluded_end_of_data': 0, 'stats_trades': 34, 'run_seconds': 0.14, 'bars': 3481}
+META {'trades': 11, 'expectancy': 0.3079, 'pf': 1.793, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.4453, 'bootstrap_high': 1.1596, 'excluded_end_of_data': 0, 'stats_trades': 32, 'run_seconds': 0.18, 'bars': 3481}
+TSLA {'trades': 13, 'expectancy': -0.403, 'pf': 0.17, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.6999, 'bootstrap_high': -0.102, 'excluded_end_of_data': 0, 'stats_trades': 33, 'run_seconds': 0.14, 'bars': 3481}
+AMD {'trades': 19, 'expectancy': 0.1779, 'pf': 1.415, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.4037, 'bootstrap_high': 0.8115, 'excluded_end_of_data': 0, 'stats_trades': 42, 'run_seconds': 0.14, 'bars': 3481}
+SPY {'trades': 14, 'expectancy': -0.1541, 'pf': 0.606, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.5283, 'bootstrap_high': 0.3437, 'excluded_end_of_data': 0, 'stats_trades': 32, 'run_seconds': 0.18, 'bars': 3481}
+QQQ {'trades': 15, 'expectancy': 0.0786, 'pf': 1.18, 'validation': 'WATCH ONLY', 'bootstrap_low': -0.468, 'bootstrap_high': 0.7305, 'excluded_end_of_data': 0, 'stats_trades': 34, 'run_seconds': 0.14, 'bars': 3481}
+done in 236.6 s

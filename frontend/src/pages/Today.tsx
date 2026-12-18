@@ -103,6 +103,22 @@ export default function Today({ go }: { go: (p: string, s?: string) => void }) {
         </div>
       </div>
 
+      <Card title="Strategy D challenge simulator (estimate)">
+        <p className="hint">{data.d_challenge?.note}</p>
+        {(data.d_challenge?.rows || []).length ? (
+          <ul className="checks">
+            {(data.d_challenge.rows || []).map((r: Json) => (
+              <li key={r.symbol}>{r.plain}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted">
+            No strategy D challenge estimate is saved yet. Run the default ALL gate backtest
+            on a symbol (or Re-run stale gates on Validation) to build it.
+          </p>
+        )}
+      </Card>
+
       <Card title="What happened today">
         <ul className="feed">
           {(data.feed || []).map((item: Json, i: number) => (

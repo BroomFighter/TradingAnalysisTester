@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { api, dubaiDate, dubaiTime, Json, money } from "../api";
+import { api, dubaiDate, dubaiTime, fmt, Json, money } from "../api";
 import { Card, ErrorBox, Loading, RValue, Term } from "../Bits";
 import { rMeaning, usePlain } from "../plain";
 
@@ -7,6 +7,7 @@ export default function Journal() {
   const { riskCash } = usePlain();
   const [data, setData] = useState<Json | null>(null);
   const [paper, setPaper] = useState<Json | null>(null);
+  const [scoreboard, setScoreboard] = useState<Json | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({
     symbol: "BTC",
@@ -20,6 +21,7 @@ export default function Journal() {
   const load = () => {
     api.get<Json>("/api/journal").then(setData).catch((e) => setError(String(e)));
     api.get<Json>("/api/paper").then(setPaper).catch(() => undefined);
+    api.get<Json>("/api/scoreboard").then(setScoreboard).catch(() => undefined);
   };
 
   useEffect(() => {
@@ -70,6 +72,89 @@ export default function Journal() {
           <button className="btn" onClick={add}>Add entry</button>
         </div>
       </Card>
+
+      {scoreboard && (
+        <Card title={`Paper vs backtest scoreboard · updated week ${scoreboard.updated_week || "—"}`}>
+          <p className="hint">{scoreboard.note}</p>
+          <div className="stats-row small-stats">
+            <div className="stat"><span className="stat-label">Paper trades</span><span className="stat-value">{scoreboard.totals?.paper_trades ?? 0}</span></div>
+            <div className="stat"><span className="stat-label">Paper average R</span><span className="stat-value">{scoreboard.totals?.avg_r === null || scoreboard.totals?.avg_r === undefined ? "—" : `${fmt(scoreboard.totals.avg_r, 2)}R`}</span></div>
+            <div className="stat"><span className="stat-label">Paper win rate</span><span className="stat-value">{scoreboard.totals?.win_rate === null || scoreboard.totals?.win_rate === undefined ? "—" : `${fmt(scoreboard.totals.win_rate * 100, 1)}%`}</span></div>
+            <div className="stat"><span className="stat-label">Paper costs</span><span className="stat-value">{money(scoreboard.totals?.costs || 0)}</span></div>
+            <div className="stat"><span className="stat-label">Average fill gap</span><span className="stat-value">{scoreboard.totals?.avg_fill_diff_r === null || scoreboard.totals?.avg_fill_diff_r === undefined ? "—" : `${fmt(scoreboard.totals.avg_fill_diff_r, 2)}R`}</span></div>
+          </div>
+          <div className="two-col">
+            <div>
+              <h4>By symbol</h4>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Symbol</th><th>Paper trades</th><th>Paper avg R</th><th>Paper win rate</th><th>Paper costs</th><th>Backtest OOS</th><th>Backtest avg R</th><th>Backtest PF</th><th>Backtest win rate</th><th>Difference</th></tr>
+                  </thead>
+                  <tbody>
+                    {(scoreboard.symbols || []).map((r: Json) => (
+                      <tr key={r.symbol}>
+                        <td><b>{r.symbol}</b></td>
+                        <td>{r.paper?.trades ?? 0}</td>
+                        <td>{r.paper?.avg_r === null || r.paper?.avg_r === undefined ? "—" : `${fmt(r.paper.avg_r, 2)}R`}</td>
+                        <td>{r.paper?.win_rate === null || r.paper?.win_rate === undefined ? "—" : `${fmt(r.paper.win_rate * 100, 1)}%`}</td>
+                        <td>{money(r.paper?.costs || 0)}</td>
+                        <td>{r.backtest?.out_of_sample_trades ?? "—"}</td>
+                        <td>{r.backtest?.expectancy_r === null || r.backtest?.expectancy_r === undefined ? "—" : `${fmt(r.backtest.expectancy_r, 2)}R`}</td>
+                        <td>{r.backtest?.profit_factor === null || r.backtest?.profit_factor === undefined ? "—" : fmt(r.backtest.profit_factor, 2)}</td>
+                        <td>{r.backtest?.win_rate === null || r.backtest?.win_rate === undefined ? "—" : `${fmt(r.backtest.win_rate * 100, 1)}%`}</td>
+                        <td>{r.avg_r_difference === null || r.avg_r_difference === undefined ? "—" : `${fmt(r.avg_r_difference, 2)}R`}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h4>Weekly update</h4>
+              <div className="table-wrap">
+                <table>
+                  <thead><tr><th>Week</th><th>Trades</th><th>Average R</th><th>Win rate</th><th>Costs</th></tr></thead>
+                  <tbody>
+                    {(scoreboard.weekly || []).length ? (scoreboard.weekly || []).map((w: Json) => (
+                      <tr key={w.week}>
+                        <td><b>{w.week}</b></td>
+                        <td>{w.trades}</td>
+                        <td>{w.avg_r === null || w.avg_r === undefined ? "—" : `${fmt(w.avg_r, 2)}R`}</td>
+                        <td>{w.win_rate === null || w.win_rate === undefined ? "—" : `${fmt(w.win_rate * 100, 1)}%`}</td>
+                        <td>{money(w.costs || 0)}</td>
+                      </tr>
+                    )) : (
+                      <tr><td colSpan={5} className="muted">No closed paper trades yet.</td></tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <h4>Planned vs actual fills</h4>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Closed</th><th>Symbol</th><th>Planned entry</th><th>Actual entry</th><th>Fill gap</th><th>Result</th><th>Costs</th></tr></thead>
+              <tbody>
+                {(scoreboard.fills || []).length ? [...(scoreboard.fills || [])].reverse().map((f: Json) => (
+                  <tr key={f.id}>
+                    <td className="small">{f.closed_at ? dubaiDate(f.closed_at) : "—"}</td>
+                    <td><b>{f.symbol}</b></td>
+                    <td>{f.planned_entry ?? "—"}</td>
+                    <td>{f.actual_entry ?? "—"}</td>
+                    <td>{f.fill_diff_r === null || f.fill_diff_r === undefined ? "—" : `${fmt(f.fill_diff_r, 2)}R`}</td>
+                    <td className={(f.r_multiple || 0) >= 0 ? "pos" : "neg"}><RValue r={f.r_multiple || 0} /></td>
+                    <td>{money(f.costs || 0)}</td>
+                  </tr>
+                )) : (
+                  <tr><td colSpan={7} className="muted">No closed paper fills yet. The scoreboard fills as you log paper trades.</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
 
       <div className="two-col">
         <Card title="Entries">

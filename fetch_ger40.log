@@ -1,0 +1,2 @@
+GER40 dukascopy rows=69887 errors=5 ['https://datafeed.dukascopy.com/datafeed/DEUIDXEUR/2026/05/BID_candles_hour_1.bi5: RemoteProtocolError', 'https://datafeed.dukascopy.com/datafeed/DEUIDXEUR/2026/00/BID_candles_hour_1.bi5: RemoteProtocolError']
+GER40 stored H1=69978 2013-09-30 14:00..2026-12-14 16:30 D1=2537 source=yahoo

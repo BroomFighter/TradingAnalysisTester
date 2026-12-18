@@ -1,0 +1,28 @@
+USDJPY dukascopy rows=81962 errors=28 ['https://datafeed.dukascopy.com/datafeed/USDJPY/2024/11/BID_candles_hour_1.bi5: ReadTimeout', 'https://datafeed.dukascopy.com/datafeed/USDJPY/2024/09/BID_candles_hour_1.bi5: ReadTimeout']
+USDJPY stored H1=82226 2013-01-01 22:00..2026-12-16 03:00 D1=2600 source=yahoo
+AUDUSD dukascopy rows=84599 errors=14 ['https://datafeed.dukascopy.com/datafeed/AUDUSD/2024/04/BID_candles_hour_1.bi5: RemoteProtocolError', 'https://datafeed.dukascopy.com/datafeed/AUDUSD/2024/03/BID_candles_hour_1.bi5: RemoteProtocolError']
+AUDUSD stored H1=84867 2013-01-01 00:00..2026-12-16 03:00 D1=2600 source=yahoo
+USDCAD dukascopy rows=86715 errors=2 ['https://datafeed.dukascopy.com/datafeed/USDCAD/2026/07/BID_candles_hour_1.bi5: ConnectError', 'https://datafeed.dukascopy.com/datafeed/USDCAD/2026/08/BID_candles_hour_1.bi5: ConnectError']
+USDCAD stored H1=86983 2013-01-01 22:00..2026-12-16 03:00 D1=2600 source=yahoo
+USDCHF dukascopy rows=86712 errors=2 ['https://datafeed.dukascopy.com/datafeed/USDCHF/2026/09/BID_candles_hour_1.bi5: ConnectError', 'https://datafeed.dukascopy.com/datafeed/USDCHF/2026/09/BID_candles_hour_1.bi5: ConnectError']
+USDCHF stored H1=86978 2013-01-01 22:00..2026-12-16 03:00 D1=2600 source=yahoo
+NZDUSD dukascopy rows=86706 errors=0 []
+NZDUSD stored H1=86974 2013-01-01 22:00..2026-12-16 03:00 D1=2600 source=yahoo
+EURJPY dukascopy rows=86717 errors=0 []
+EURJPY stored H1=86983 2013-01-01 00:00..2026-12-16 03:00 D1=2601 source=yahoo
+GBPJPY dukascopy rows=86715 errors=2 ['https://datafeed.dukascopy.com/datafeed/GBPJPY/2026/10/BID_candles_hour_1.bi5: ConnectError', 'https://datafeed.dukascopy.com/datafeed/GBPJPY/2026/08/BID_candles_hour_1.bi5: ConnectError']
+GBPJPY stored H1=86981 2013-01-01 22:00..2026-12-16 03:00 D1=2601 source=yahoo
+XAUUSD dukascopy rows=81616 errors=12 ['https://datafeed.dukascopy.com/datafeed/XAUUSD/2026/09/BID_candles_hour_1.bi5: ReadTimeout', 'https://datafeed.dukascopy.com/datafeed/XAUUSD/2026/06/BID_candles_hour_1.bi5: ReadTimeout']
+XAUUSD stored H1=81873 2013-01-01 23:00..2026-12-16 03:00 D1=2514 source=yahoo
+XAGUSD dukascopy rows=82435 errors=2 ['https://datafeed.dukascopy.com/datafeed/XAGUSD/2026/07/BID_candles_hour_1.bi5: ConnectError', 'https://datafeed.dukascopy.com/datafeed/XAGUSD/2026/08/BID_candles_hour_1.bi5: ConnectError']
+XAGUSD stored H1=82692 2013-01-01 23:00..2026-12-16 03:00 D1=2513 source=yahoo
+USOIL dukascopy rows=0 errors=9 ['https://datafeed.dukascopy.com/datafeed/LIGHT.CMD/USD/2026/07/BID_candles_hour_1.bi5: ReadTimeout', 'https://datafeed.dukascopy.com/datafeed/LIGHT.CMD/USD/2026/09/BID_candles_hour_1.bi5: ReadTimeout']
+USOIL stored H1=11345 2024-12-15 23:00..2026-12-16 03:00 D1=2512 source=yahoo
+US30 dukascopy rows=0 errors=4 ['https://datafeed.dukascopy.com/datafeed/USA30.IDX/USD/2026/08/BID_candles_hour_1.bi5: ConnectError', 'https://datafeed.dukascopy.com/datafeed/USA30.IDX/USD/2026/09/BID_candles_hour_1.bi5: ConnectError']
+US30 stored H1=3481 2024-12-16 14:30..2026-12-14 17:30 D1=2511 source=yahoo
+NAS100 dukascopy rows=0 errors=9 ['https://datafeed.dukascopy.com/datafeed/USATECH.IDX/USD/2026/10/BID_candles_hour_1.bi5: ConnectError', 'https://datafeed.dukascopy.com/datafeed/USATECH.IDX/USD/2026/08/BID_candles_hour_1.bi5: ConnectError']
+NAS100 stored H1=3481 2024-12-16 14:30..2026-12-14 17:30 D1=2511 source=yahoo
+SPX500 dukascopy rows=0 errors=4 ['https://datafeed.dukascopy.com/datafeed/USA500.IDX/USD/2026/08/BID_candles_hour_1.bi5: ConnectError', 'https://datafeed.dukascopy.com/datafeed/USA500.IDX/USD/2026/07/BID_candles_hour_1.bi5: ConnectError']
+SPX500 stored H1=3481 2024-12-16 14:30..2026-12-14 17:30 D1=2511 source=yahoo
+GER40 dukascopy rows=0 errors=7 ['https://datafeed.dukascopy.com/datafeed/DEU.IDX/EUR/2026/10/BID_candles_hour_1.bi5: ConnectError', 'https://datafeed.dukascopy.com/datafeed/DEU.IDX/EUR/2026/09/BID_candles_hour_1.bi5: ConnectError']
+GER40 stored H1=4541 2024-12-16 08:00..2026-12-14 16:30 D1=2537 source=yahoo

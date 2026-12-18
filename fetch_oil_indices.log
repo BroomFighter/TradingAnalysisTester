@@ -1,0 +1,10 @@
+USOIL dukascopy rows=80286 errors=1 ['https://datafeed.dukascopy.com/datafeed/LIGHTCMDUSD/2026/05/BID_candles_hour_1.bi5: RemoteProtocolError']
+USOIL stored H1=80544 2013-01-01 05:00..2026-12-16 03:00 D1=2512 source=yahoo
+US30 dukascopy rows=71038 errors=3 ['https://datafeed.dukascopy.com/datafeed/USA30IDXUSD/2026/09/BID_candles_hour_1.bi5: ConnectError', 'https://datafeed.dukascopy.com/datafeed/USA30IDXUSD/2026/10/BID_candles_hour_1.bi5: ConnectError']
+US30 stored H1=71105 2013-09-30 13:00..2026-12-14 17:30 D1=2511 source=yahoo
+NAS100 dukascopy rows=73412 errors=8 ['https://datafeed.dukascopy.com/datafeed/USATECHIDXUSD/2026/09/BID_candles_hour_1.bi5: ConnectError', 'https://datafeed.dukascopy.com/datafeed/USATECHIDXUSD/2026/08/BID_candles_hour_1.bi5: ConnectError']
+NAS100 stored H1=73479 2013-01-01 05:00..2026-12-14 17:30 D1=2511 source=yahoo
+SPX500 dukascopy rows=73117 errors=1 ['https://datafeed.dukascopy.com/datafeed/USA500IDXUSD/2026/09/BID_candles_hour_1.bi5: ConnectError']
+SPX500 stored H1=73184 2013-01-01 05:00..2026-12-14 17:30 D1=2511 source=yahoo
+GER40 dukascopy rows=69391 errors=15 ['https://datafeed.dukascopy.com/datafeed/DEUIDXEUR/2026/09/BID_candles_hour_1.bi5: ConnectError', 'https://datafeed.dukascopy.com/datafeed/DEUIDXEUR/2026/08/BID_candles_hour_1.bi5: ConnectError']
+GER40 stored H1=69482 2013-09-30 14:00..2026-12-14 16:30 D1=2537 source=yahoo

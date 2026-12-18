@@ -368,6 +368,35 @@ async def compare_strategies(symbol: str, payload: dict = Body(default={})) -> d
         raise HTTPException(400, str(exc)) from exc
 
 
+@app.get("/api/strategies")
+async def strategies_catalog() -> dict:
+    """Strategy enabled flags. ALL uses only enabled strategies."""
+    from backend.strategies.core import STRATEGY_NAMES, enabled_strategy_codes
+
+    raw = services.cfg.raw.get("strategy") or {}
+    sections = {"A": "trend_pullback", "B": "breakout_retest",
+                "C": "range_reversion", "D": "daily_trend"}
+    enabled_codes = enabled_strategy_codes(services.cfg.raw)
+    rows = []
+    for code in ("A", "B", "C", "D"):
+        section = raw.get(sections[code]) or {}
+        rows.append({
+            "code": code, "name": STRATEGY_NAMES[code],
+            "enabled": bool(section.get("enabled", True)),
+            "in_all_gate": code in enabled_codes,
+            "single_run_study_only": True,
+        })
+    return {"strategies": rows, "all_uses": enabled_codes,
+            "note": ("ALL runs only enabled strategies. B and C are disabled. "
+                     "Single-strategy runs are study only and do not update the gate.")}
+
+
+@app.get("/api/scoreboard")
+async def scoreboard() -> dict:
+    """Paper vs backtest scoreboard, planned vs actual fills, weekly rows."""
+    return services.scoreboard()
+
+
 @app.get("/api/validation")
 async def validation() -> dict:
     """Validation checklist for every watchlist symbol. Read-only; gate rules unchanged."""
@@ -391,6 +420,88 @@ async def research(payload: dict = Body(default={})) -> dict:
     symbols = [_check_symbol(str(s)) for s in raw]
     limit = max(400, min(int(payload.get("limit", 12000)), 100000))
     return await asyncio.to_thread(services.run_research, symbols, limit)
+
+
+@app.get("/api/research-desk/catalog")
+async def research_desk_catalog() -> dict:
+    """Agents, skills, limits and data gaps for the TradingAgents-style research desk."""
+    return services.research_desk.catalog()
+
+
+@app.post("/api/research-desk/plan")
+async def research_desk_plan(payload: dict = Body(default={})) -> dict:
+    """Plan mode: show the steps and agents without running or saving."""
+    data = dict(payload)
+    data["mode"] = "plan"
+    try:
+        return await asyncio.to_thread(services.research_desk.run, data)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@app.post("/api/research-desk/run")
+async def research_desk_run(payload: dict = Body(default={})) -> dict:
+    """Run specialist agents, save a session and return a sourced report. Research only."""
+    data = dict(payload)
+    data["mode"] = "auto"
+    try:
+        return await asyncio.to_thread(services.research_desk.run, data)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@app.get("/api/research-desk/sessions")
+async def research_desk_sessions(q: str = Query("", max_length=200),
+                                 symbol: str | None = None,
+                                 limit: int = Query(30, ge=1, le=100)) -> dict:
+    return {"sessions": services.research_desk.sessions(q, symbol, limit)}
+
+
+@app.get("/api/research-desk/sessions/{session_id}/export.md")
+async def research_desk_export(session_id: int) -> PlainTextResponse:
+    try:
+        text = services.research_desk.export_markdown(session_id)
+    except KeyError as exc:
+        raise HTTPException(404, "Research session not found") from exc
+    return PlainTextResponse(text, media_type="text/markdown; charset=utf-8", headers={
+        "Content-Disposition": f'attachment; filename="propdesk-research-{session_id}.md"'})
+
+
+@app.get("/api/research-desk/sessions/{session_id}")
+async def research_desk_session(session_id: int) -> dict:
+    try:
+        return services.research_desk.get_session(session_id)
+    except KeyError as exc:
+        raise HTTPException(404, "Research session not found") from exc
+
+
+@app.delete("/api/research-desk/sessions/{session_id}")
+async def research_desk_delete(session_id: int) -> dict:
+    try:
+        return services.research_desk.delete_session(session_id)
+    except KeyError as exc:
+        raise HTTPException(404, "Research session not found") from exc
+
+
+@app.get("/api/research-desk/memory")
+async def research_desk_memory(symbol: str | None = None) -> dict:
+    return {"memory": services.research_desk.memories(symbol)}
+
+
+@app.post("/api/research-desk/memory")
+async def research_desk_add_memory(payload: dict = Body(...)) -> dict:
+    try:
+        return services.research_desk.add_memory(payload)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@app.delete("/api/research-desk/memory/{memory_id}")
+async def research_desk_delete_memory(memory_id: int) -> dict:
+    try:
+        return services.research_desk.delete_memory(memory_id)
+    except KeyError as exc:
+        raise HTTPException(404, "Memory note not found") from exc
 
 
 @app.post("/api/backtest/{symbol}/montecarlo")
@@ -669,6 +780,7 @@ async def update_costs(payload: dict = Body(...)) -> dict:
             int(payload.get("slippage_ticks", 0)),
             str(payload.get("commission_mode", "per_lot")),
             float(payload.get("commission_value", 0.0)),
+            verified=bool(payload.get("verified", False)),
         )
     except (ValueError, TypeError, KeyError) as exc:
         raise HTTPException(400, str(exc)) from exc

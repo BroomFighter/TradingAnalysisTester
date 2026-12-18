@@ -254,15 +254,15 @@ class PaperAccount:
         cur = self.db.execute(
             """INSERT INTO paper_trades
                (signal_id, symbol, direction, strategy, lots, initial_lots, entry, stop, tp1, tp2,
-                opened_at, status, profile, risk_cash, venue, notes, partial_pnl)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                opened_at, status, profile, risk_cash, venue, notes, partial_pnl, planned_entry)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (signal_payload.get("id"), symbol, direction,
              signal_payload["strategy"], chosen, chosen, entry, stop, tp1, tp2,
              now_utc().isoformat(), "OPEN", self.profile.key, size_cash, venue,
              (f"Signal entry {planned_entry}. Costs on paper: spread {spec.spread_ticks} ticks, "
               f"slippage {slippage_ticks} ticks per side, commission "
               f"{spec.commission_value} {spec.commission_mode} per side."),
-             0.0),
+             0.0, planned_entry),
         )
         return {"ok": True, "trade_id": cur.lastrowid, "lots": chosen,
                 "risk_cash": size_cash, "venue": venue, "entry": entry,
@@ -294,11 +294,13 @@ class PaperAccount:
                     closed.append(self._close_trade(t, t["tp1"], "Target (single target)"))
                 else:
                     half = initial / 2.0
-                    net, _cost = self._leg_net(t, spec, float(t["tp1"]), half, initial)
+                    net, cost = self._leg_net(t, spec, float(t["tp1"]), half, initial)
                     runner = initial - half
+                    partial_cost = float(t.get("partial_cost") or 0.0) + float(cost)
                     self.db.execute(
-                        "UPDATE paper_trades SET tp1_done=1, stop=?, lots=?, partial_pnl=? WHERE id=?",
-                        (t["entry"], runner, net, t["id"]),
+                        "UPDATE paper_trades SET tp1_done=1, stop=?, lots=?, partial_pnl=?, "
+                        "partial_cost=? WHERE id=?",
+                        (t["entry"], runner, net, partial_cost, t["id"]),
                     )
                     self.db.execute("UPDATE account SET balance = balance + ?, "
                                     "equity = equity + ? WHERE id=1", (net, net))
@@ -306,20 +308,24 @@ class PaperAccount:
                     t["stop"] = t["entry"]
                     t["lots"] = runner
                     t["partial_pnl"] = net
+                    t["partial_cost"] = partial_cost
         return closed
 
     def _close_trade(self, t: dict, price: float, reason: str) -> dict:
         spec = self.cfg.symbol(t["symbol"])
         initial = float(t.get("initial_lots") or t["lots"])
         partial = float(t.get("partial_pnl") or 0.0)
-        runner_pnl, _cost = self._leg_net(t, spec, float(price), float(t["lots"]), initial)
+        runner_pnl, runner_cost = self._leg_net(
+            t, spec, float(price), float(t["lots"]), initial)
+        total_cost = float(t.get("partial_cost") or 0.0) + float(runner_cost)
         total_pnl = partial + runner_pnl
         risk = float(t["risk_cash"] or 0)
         r = total_pnl / risk if risk else 0.0
         self.db.execute(
             "UPDATE paper_trades SET status='CLOSED', closed_at=?, exit_price=?, pnl=?, "
-            "r_multiple=?, tp1_done=? WHERE id=?",
-            (now_utc().isoformat(), price, total_pnl, r, t.get("tp1_done", 0), t["id"]),
+            "r_multiple=?, tp1_done=?, cost_total=? WHERE id=?",
+            (now_utc().isoformat(), price, total_pnl, r, t.get("tp1_done", 0),
+             total_cost, t["id"]),
         )
         # The TP1 partial was already added to the balance when it closed.
         self.db.execute("UPDATE account SET balance = balance + ? WHERE id=1", (runner_pnl,))
@@ -327,7 +333,8 @@ class PaperAccount:
         self.db.execute("UPDATE account SET equity=? WHERE id=1", (row["balance"],))
         return {"trade_id": t["id"], "symbol": t["symbol"], "exit": price,
                 "reason": reason, "pnl": round(total_pnl, 2), "r": round(r, 3),
-                "partial_pnl": round(partial, 2), "runner_pnl": round(runner_pnl, 2)}
+                "partial_pnl": round(partial, 2), "runner_pnl": round(runner_pnl, 2),
+                "costs": round(total_cost, 2)}
 
     def manual_close(self, trade_id: int, price: float) -> dict | None:
         t = self.db.one("SELECT * FROM paper_trades WHERE id=? AND status='OPEN'", (trade_id,))

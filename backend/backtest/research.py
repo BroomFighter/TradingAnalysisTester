@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from typing import Callable
 
+import pandas as pd
+
 from backend.backtest.engine import Backtester
 
 VARIANTS: list[dict] = [
@@ -20,16 +22,19 @@ VARIANTS: list[dict] = [
         "strategy": "D", "options": {}, "overrides": {},
     },
     {
-        "key": "no_c", "name": "Drop range reversion (A + B only)",
-        "strategy": "AB", "options": {}, "overrides": {},
+        "key": "no_c", "name": "Drop breakout and range (A + D only)",
+        "strategy": "ALL", "options": {},
+        "overrides": {"breakout_retest": {"enabled": False},
+                      "range_reversion": {"enabled": False}},
     },
     {
         "key": "only_a", "name": "A only: trend pullback",
         "strategy": "A", "options": {}, "overrides": {},
     },
     {
-        "key": "only_b", "name": "B only: breakout and retest",
-        "strategy": "B", "options": {}, "overrides": {},
+        "key": "only_b", "name": "B only: breakout and retest (study)",
+        "strategy": "B", "options": {},
+        "overrides": {"breakout_retest": {"enabled": True}},
     },
     {
         "key": "trail_1atr", "name": "ALL + 1 ATR trailing stop",
@@ -53,9 +58,11 @@ VARIANTS: list[dict] = [
         "overrides": {"breakout_retest": {"require_h4_trend": True}},
     },
     {
-        "key": "only_abc", "name": "A + B + C only (daily trend off)",
+        "key": "only_abc", "name": "A + B + C study (daily trend off)",
         "strategy": "ALL", "options": {},
-        "overrides": {"daily_trend": {"enabled": False}},
+        "overrides": {"breakout_retest": {"enabled": True},
+                      "range_reversion": {"enabled": True},
+                      "daily_trend": {"enabled": False}},
     },
 ]
 
@@ -75,16 +82,35 @@ def run_research_for_symbol(cfg, profile, store, symbol: str, limit: int,
     if len(h1) < 400:
         raise ValueError("Not enough stored H1 history for research. Download history first.")
     use = variants or VARIANTS
-    h1_used = h1.tail(limit)
-    h4_used = h4 if not h4.empty else None
+    holdout_start = None
+    if len(h1) > 1:
+        first = pd.Timestamp(h1["time"].iloc[0])
+        last = pd.Timestamp(h1["time"].iloc[-1])
+        years = float(cfg.backtest.get("d_holdout_years", 2.0) or 2.0)
+        if (last - first).days >= years * 2 * 365.25:
+            holdout_start = last - pd.DateOffset(years=int(round(years)))
     rows: list[dict] = []
     for variant in use:
+        overrides = variant.get("overrides") or {}
+        strategy_code = variant.get("strategy", "ALL")
+        d_override = overrides.get("daily_trend") or {}
+        includes_d = strategy_code in {"ALL", "D"} and bool(d_override.get("enabled", True))
+        excluded = bool(includes_d and holdout_start is not None)
+        if excluded:
+            h1_frame = h1[h1["time"] < holdout_start]
+            h4_frame = (h4[h4["time"] < holdout_start]
+                        if not h4.empty else h4)
+        else:
+            h1_frame = h1
+            h4_frame = h4
+        h1_used = h1_frame.tail(limit)
+        h4_used = h4_frame if not h4_frame.empty else None
         bt = Backtester(
             cfg, spec, profile,
             options=variant.get("options") or {},
-            strategy=variant.get("strategy", "ALL"),
+            strategy=strategy_code,
             rate_frame=rate_frame,
-            strategy_overrides=variant.get("overrides") or {},
+            strategy_overrides=overrides,
         )
         result = bt.run(h1_used, h4_used)
         stats = result.stats
@@ -112,6 +138,8 @@ def run_research_for_symbol(cfg, profile, store, symbol: str, limit: int,
             "first_bar": result.evidence.get("first_bar"),
             "last_bar": result.evidence.get("last_bar"),
             "run_seconds": result.evidence.get("run_seconds"),
+            "d_holdout_excluded": excluded,
+            "holdout_start": holdout_start.isoformat() if holdout_start is not None else None,
         })
     return rows
 

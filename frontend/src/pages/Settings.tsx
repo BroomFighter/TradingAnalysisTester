@@ -94,7 +94,7 @@ export default function Settings({ notify }: { notify: (m: string) => void }) {
     }
   }
 
-  function editCost(row: Json, key: string, value: string) {
+  function editCost(row: Json, key: string, value: string | boolean) {
     setCostEdit((current) => ({
       ...current,
       [row.symbol]: { ...(current[row.symbol] || row), [key]: value },
@@ -112,8 +112,11 @@ export default function Settings({ notify }: { notify: (m: string) => void }) {
         slippage_ticks: Number(edited.slippage_ticks),
         commission_mode: String(edited.commission_mode || "per_lot"),
         commission_value: Number(edited.commission_value),
+        verified: Boolean(edited.verified),
       });
-      notify(`${symbolName} costs saved as your real numbers.`);
+      notify(Boolean(edited.verified)
+        ? `${symbolName} costs saved and marked verified by you.`
+        : `${symbolName} costs saved as unverified defaults.`);
       setCostEdit((current) => {
         const copy = { ...current };
         delete copy[symbolName];
@@ -279,8 +282,11 @@ export default function Settings({ notify }: { notify: (m: string) => void }) {
         <p className="hint">
           These numbers are used by the backtest and validation gate for <Term>Spread</Term>,{" "}
           <Term>Slippage</Term> and commission. <b>UNVERIFIED DEFAULT</b> means the number was not
-          confirmed with your broker. Replace it with your real numbers and press Save. Crypto uses
+          confirmed with your broker. Replace it with your real numbers and press Save. Tick
+          <b>Verified by me</b> only after you check these numbers with your broker. Crypto uses
           about 0.1% per side. Stocks use a commission per share. Costs are charged on entry and exit.
+          Each gate run also does a stress run with costs x1.5 and shows on Validation whether
+          strategy D survives it.
         </p>
         <p className="hint">{settings.costs_note}</p>
         <div className="table-wrap" style={{ maxHeight: 420, overflowY: "auto" }}>
@@ -288,7 +294,7 @@ export default function Settings({ notify }: { notify: (m: string) => void }) {
             <thead>
               <tr>
                 <th>Symbol</th><th>Market</th><th>Spread ticks</th><th>Slippage ticks</th>
-                <th>Commission mode</th><th>Commission value</th><th>Label</th><th>Action</th>
+                <th>Commission mode</th><th>Commission value</th><th>Verified by me</th><th>Label</th><th>Action</th>
               </tr>
             </thead>
             <tbody>
@@ -317,6 +323,13 @@ export default function Settings({ notify }: { notify: (m: string) => void }) {
                     <td>
                       <input style={{ width: 80 }} type="number" step="0.01" min="0" value={e.commission_value}
                              onChange={(ev) => editCost(row, "commission_value", ev.target.value)} />
+                    </td>
+                    <td>
+                      <label className="inline" title="Tick only after you check the numbers with your broker">
+                        <input type="checkbox" checked={!!e.verified}
+                               onChange={(ev) => editCost(row, "verified", ev.target.checked)} />
+                        Verified by me
+                      </label>
                     </td>
                     <td>
                       <Badge text={row.label || (row.verified ? "YOUR NUMBERS" : "UNVERIFIED DEFAULT")}

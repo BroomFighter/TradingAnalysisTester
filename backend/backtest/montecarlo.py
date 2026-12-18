@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from statistics import median
 
 import numpy as np
 
@@ -32,6 +33,7 @@ def simulate_challenge(
     out = []
     for risk_pct in risk_levels:
         passes = daily_breach = max_breach = neither = 0
+        pass_days: list[int] = []
         for _ in range(runs):
             equity = initial
             day_start = initial
@@ -53,6 +55,7 @@ def simulate_challenge(
                     break
                 if equity >= initial + target:
                     outcome = "pass"
+                    pass_days.append(_day + 1)
                     break
                 day_start = equity
                 highest_eod = max(highest_eod, equity)
@@ -64,12 +67,17 @@ def simulate_challenge(
                 max_breach += 1
             else:
                 neither += 1
+        median_days = float(median(pass_days)) if pass_days else None
+        expected_months = round(median_days / 21.0, 2) if median_days is not None else None
         out.append({
             "risk_pct": risk_pct,
             "pass_pct": round(100 * passes / runs, 2),
             "daily_breach_pct": round(100 * daily_breach / runs, 2),
             "max_breach_pct": round(100 * max_breach / runs, 2),
             "neither_pct": round(100 * neither / runs, 2),
+            "expected_months": expected_months,
+            "median_days_to_pass": median_days,
+            "month_basis": "21 trading days per month; passing runs only",
         })
     return {
         "runs": runs, "max_days": max_days,

@@ -114,11 +114,12 @@ are treated as UTC.
 | Signals | Full signal cards with score breakdown, position size, risk arithmetic, model and backtest status |
 | Risk cockpit | Both floors, headroom meters, reset countdown, target progress, consistency, lockout, paper trades, manual account entry |
 | Calendar | ForexFactory weekly events in Dubai time |
-| Backtest lab | Event-driven backtest, 70/30 split, validation gate, execution options (order type, trailing stop, sizer, commission scheme), analyzers, Monte Carlo challenge simulator |
-| Validation | One checklist for every symbol: pass/fail for each gate requirement with actual value and target, last run date, tested history window, evidence status, and model-edge details. Buttons to re-run stale gates and train all models |
+| Backtest lab | Event-driven backtest, 70/30 split, validation gate, execution options (order type, trailing stop, sizer, commission scheme), analyzers, Monte Carlo challenge simulator, strategy D holdout and cost stress run |
+| Validation | One checklist for every symbol: pass/fail for each gate requirement with actual value and target, last run date, tested history window, evidence status, model-edge details, strategy D in-sample/out-of-sample/holdout and stress result. Buttons to re-run stale gates and train all models |
+| Today | Plain status, money still at risk, next step, and the strategy D challenge simulator in plain English |
 | Research | Study-only strategy research across symbols: drop C, test A or B alone, ATR trailing stop, TP2 4R, ADX filter, H4 trend filter for B. Never updates the gate |
-| Journal | Notes, results in R, rule adherence, CSV export, readiness panel |
-| Settings | Watchlist, keys, alerts, X budget, history coverage and download button, CSV rescan, data quality, security notes |
+| Journal | Notes, results in R, rule adherence, CSV export, readiness panel, and the paper vs backtest scoreboard |
+| Settings | Watchlist, keys, alerts, X budget, per-symbol editable costs with a verified tick, history coverage and download button, CSV rescan, data quality, security notes |
 | Glossary | Plain-English definitions of every trading term in the interface |
 
 ## 3a. Backtrader-style features
@@ -206,19 +207,23 @@ without keys. The Yahoo feed was tested here for all 31 symbols; it is unofficia
 provider change can break it. X collection was not tested because no bearer token was
 supplied.
 
-**History download (`backfill_history.py`):**
-- Crypto H1: Binance paginates 50,000 closed H1 candles (about 5.7 years) and rebuilds H4.
-- Daily D1: Yahoo range `10y` stores true daily candles for about 10 years for FX, metals,
-  indices and stocks. (`range=max` returns monthly bars, so it is not used.)
-- FX, metals, indices and stocks H1: Yahoo refuses 1-hour data older than 730 days, so the free
-  feed gives about 2 years of H1. For 5+ years of H1 on those symbols, connect MT5 or import a
-  `SYMBOL_H1.csv` archive into `data/import/`. Gaps are reported, never filled.
+**History download (`fetch_long_history.py`):**
+- Crypto H1: Binance paginates up to 200,000 closed H1 candles and rebuilds H4.
+- FX, metals, oil and indices H1: Dukascopy serves up to 13 years of hourly candles. Files are
+  cached under `data/dukascopy_cache` and merged into the Parquet store. Prices use the
+  instrument's own decimals (3 for oil and indices).
+- Stocks H1: Yahoo free 1-hour bars are limited to about one year (3,481 candles), so stock
+  symbols still have only about one year of H1. Connect MT5 or import a `SYMBOL_H1.csv`
+  archive for longer stock history.
+- Daily D1: Yahoo range `10y` stores true daily candles for about 10 years for all symbols.
+  (`range=max` returns monthly bars, so it is not used.)
 - Settings has a History coverage table (rows, years, source, 5+ years flag per symbol and
   timeframe), one button to download the longest history each source allows, and a CSV rescan
   button. H1 imports rebuild H4 when H4 is shorter, so old bars get market states.
+- Gaps are reported, never filled.
 
 **Not implemented (stated honestly):**
-- Dukascopy bulk archives and paid tick history.
+- Paid tick history and full-depth order book archives. Dukascopy hourly candles are implemented for FX, metals, oil and indices.
 - Full historical economic-calendar data, so the news filter cannot be applied in
   backtests. The backtest says so in its notes.
 - FinBERT runs only if `transformers` and `torch` are installed. Otherwise a small
@@ -236,12 +241,24 @@ supplied.
 3. The symbol becomes `VALIDATED` only when the out-of-sample result has at least 100 trades,
    positive expectancy after costs and a profit factor of at least 1.2. Otherwise it stays
    `WATCH ONLY`.
-4. A signal becomes `ACTIONABLE` only when the symbol is `VALIDATED`, a trained model shows
+4. The most recent 2 years are reserved as a holdout for strategy D and are never used for
+   tuning. Validation shows in-sample, out-of-sample and holdout side by side, each with the
+   95% range.
+5. A hash of all strategy settings is saved with each gate run. If any strategy setting
+   changes, the status resets to `NO GATE RUN`.
+6. Costs (spread, slippage, commission) are editable per symbol in Settings with a verified
+   tick that you set yourself. A stress run at costs x1.5 shows whether strategy D survives.
+7. A signal becomes `ACTIONABLE` only when the symbol is `VALIDATED`, a trained model shows
    out-of-sample edge on its walk-forward gate, and all filters and risk rules pass. Anything
    else is `WATCH ONLY` or `BLOCKED` with the exact reason and numbers shown.
 Single-strategy and custom-option runs are STUDY ONLY and never update the gate. The Validation
 page shows every requirement as pass/fail with the actual value and target, the tested window,
-whether history changed since the run, and the model-edge result.
+whether history changed since the run, and the model-edge result. The Today page shows the
+strategy D challenge simulator in plain English, and the Journal page shows the paper vs
+backtest scoreboard updated weekly.
+
+Strategy A and D are enabled by default. Strategy B and C are disabled, and strategy A is
+study-only. The `ALL` gate run uses only enabled strategies.
 
 ## 6. Security
 

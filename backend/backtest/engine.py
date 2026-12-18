@@ -20,12 +20,13 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from backend.config import AppConfig, SymbolSpec
+from backend.config import AppConfig, SymbolSpec, strategy_settings_hash
 from backend.indicators import add_market_states, enrich, enrich_cached
 from backend.risk.profiles import FirmProfile
 from backend.risk.sizing import loss_per_lot, position_size, tick_value
 from backend.sessions import in_session
-from backend.strategies.core import detect_all, Signal, STRATEGY_NAMES
+from backend.strategies.core import (detect_all, filter_enabled_signals, Signal,
+                                     STRATEGY_NAMES)
 from backend.backtest.metrics import (Stats, Trade, bootstrap_mean_ci, compute_stats,
                                       is_end_of_data)
 from backend.timeutil import now_utc
@@ -56,6 +57,89 @@ SIZERS = {"risk_pct", "fixed_lots"}
 ENTRY_ORDERS = {"market", "limit", "stop"}
 COMMISSION_MODES = {"per_lot", "percent", "fixed"}
 STRATEGIES = {"ALL", "A", "B", "C", "D", "AB"}
+
+
+def _segment_stats(trades: list[Trade], resamples: int) -> dict:
+    """Stats for one D segment, excluding end-of-data trades, with 95% range."""
+    clean = [t for t in trades if not is_end_of_data(t)]
+    out = compute_stats(clean).to_dict()
+    out["bootstrap"] = bootstrap_mean_ci([t.r_multiple for t in clean], resamples=resamples)
+    out["excluded_end_of_data"] = len(trades) - len(clean)
+    return out
+
+
+def d_holdout_split(trades: list[Trade], first_bar: Any, last_bar: Any,
+                    resamples: int = 5000, years: float = 2.0,
+                    in_sample_fraction: float = 0.7) -> dict:
+    """Split strategy D trades into in-sample, out-of-sample and a 2-year holdout.
+
+    The holdout is the most recent ``years`` of data and is never used for tuning.
+    When the stored history is too short to keep a separate holdout, the split
+    reports that clearly instead of quietly shrinking the holdout.
+    """
+    first = pd.Timestamp(first_bar)
+    last = pd.Timestamp(last_bar)
+    if first.tzinfo is None:
+        first = first.tz_localize("UTC")
+    if last.tzinfo is None:
+        last = last.tz_localize("UTC")
+    d_trades = [t for t in trades if getattr(t, "strategy", None) == "D"]
+    span_days = max(0.0, (last - first).total_seconds() / 86400.0)
+    years_label = int(round(years))
+    holdout_available = span_days >= years * 2 * 365.25
+    if not holdout_available:
+        split_time = first + (last - first) * float(in_sample_fraction)
+        is_trades = [t for t in d_trades if t.entry_time < split_time.to_pydatetime()]
+        oos_trades = [t for t in d_trades if t.entry_time >= split_time.to_pydatetime()]
+        hold_trades: list[Trade] = []
+        oos_start = split_time
+        holdout_start = None
+        reason = (f"Stored history is {span_days / 365.25:.1f} years; a {years_label}-year "
+                  "holdout would leave no in-sample/out-of-sample window.")
+    else:
+        if abs(years - years_label) < 1e-9:
+            holdout_ts = last - pd.DateOffset(years=years_label)
+        else:
+            holdout_ts = last - pd.Timedelta(days=years * 365.25)
+        pre_span = holdout_ts - first
+        oos_ts = first + pre_span * float(in_sample_fraction)
+        holdout_start = holdout_ts.to_pydatetime()
+        oos_start = oos_ts
+        is_trades = [t for t in d_trades if t.entry_time < oos_ts.to_pydatetime()]
+        oos_trades = [t for t in d_trades
+                      if oos_ts.to_pydatetime() <= t.entry_time < holdout_start]
+        hold_trades = [t for t in d_trades if t.entry_time >= holdout_start]
+        reason = (f"The most recent {years_label} years are reserved as the holdout and "
+                  "are not used for tuning.")
+    return {
+        "strategy": "D", "available": bool(holdout_available), "reason": reason,
+        "holdout_years": years,
+        "holdout_start": holdout_start.isoformat() if holdout_start else None,
+        "out_of_sample_start": oos_start.isoformat() if oos_start is not None else None,
+        "first_bar": first.isoformat(), "last_bar": last.isoformat(),
+        "trades_total": len(d_trades),
+        "excluded_end_of_data": sum(1 for t in d_trades if is_end_of_data(t)),
+        "in_sample": _segment_stats(is_trades, resamples),
+        "out_of_sample": _segment_stats(oos_trades, resamples),
+        "holdout": _segment_stats(hold_trades, resamples),
+    }
+
+
+def stress_survival(before: dict | None, after: dict | None,
+                    min_profit_factor: float = 1.2) -> bool:
+    """True when strategy D still has positive edge after costs x stress."""
+    if not isinstance(after, dict):
+        return False
+    trades = after.get("trades") or 0
+    exp = after.get("expectancy_r")
+    pf = after.get("profit_factor")
+    boot_low = (after.get("bootstrap") or {}).get("low")
+    return bool(
+        trades > 0
+        and isinstance(exp, (int, float)) and exp > 0
+        and isinstance(pf, (int, float)) and pf >= min_profit_factor
+        and isinstance(boot_low, (int, float)) and boot_low > 0
+    )
 
 
 def resolve_options(raw: dict | None, cfg: AppConfig, profile: FirmProfile,
@@ -129,6 +213,8 @@ class BacktestResult:
     custom_options: bool = False
     study_only: bool = False
     evidence: dict = field(default_factory=dict)
+    d_holdout: dict = field(default_factory=dict)
+    stress: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return {
@@ -145,6 +231,8 @@ class BacktestResult:
             "custom_options": self.custom_options,
             "study_only": self.study_only,
             "evidence": self.evidence,
+            "d_holdout": self.d_holdout,
+            "stress": self.stress,
         }
 
 
@@ -154,7 +242,8 @@ class Backtester:
                  spread_ticks: int | None = None, slippage_ticks: int | None = None,
                  equity_start: float = 100_000.0, options: dict | None = None,
                  strategy: str = "ALL", rate_frame: pd.DataFrame | None = None,
-                 strategy_overrides: dict | None = None) -> None:
+                 strategy_overrides: dict | None = None,
+                 cost_multiplier: float = 1.0) -> None:
         self.cfg = cfg
         self.spec = spec
         self.profile = profile
@@ -169,6 +258,10 @@ class Backtester:
             for section, values in self.strategy_overrides.items():
                 if isinstance(values, dict):
                     strategy_section.setdefault(section, {}).update(values)
+        self.cost_multiplier = float(cost_multiplier)
+        if self.cost_multiplier <= 0:
+            raise ValueError("cost_multiplier must be above 0")
+        self.study_only_cost = abs(self.cost_multiplier - 1.0) > 1e-9
         self._rate_times: np.ndarray | None = None
         self._rates: np.ndarray | None = None
         if rate_frame is not None and not rate_frame.empty and "rate" in rate_frame:
@@ -227,7 +320,7 @@ class Backtester:
 
     def _fee(self, lots: float, price: float, rate: float | None = None) -> float:
         mode = self.options["commission_mode"]
-        value = float(self.options["commission_value"])
+        value = float(self.options["commission_value"]) * self.cost_multiplier
         if mode == "per_lot":
             return value * lots
         if mode == "percent":
@@ -237,7 +330,7 @@ class Backtester:
 
     def _fee_per_lot(self, price: float, rate: float | None = None) -> float:
         mode = self.options["commission_mode"]
-        value = float(self.options["commission_value"])
+        value = float(self.options["commission_value"]) * self.cost_multiplier
         if mode == "per_lot":
             return value
         if mode == "percent":
@@ -258,20 +351,22 @@ class Backtester:
             if lots_d < Decimal(str(self.spec.min_lot)):
                 return None
             lots = float(lots_d)
+            slip_ticks = self.slippage_ticks * self.cost_multiplier
             if rate is not None:
                 per_lot = float(loss_per_lot(self.spec, abs(entry - stop), entry,
-                                             fee_per_lot, self.slippage_ticks, rate))
+                                             fee_per_lot, slip_ticks, rate))
             else:
                 per_lot = float(loss_per_lot(self.spec, abs(entry - stop), entry,
-                                             fee_per_lot, self.slippage_ticks))
+                                             fee_per_lot, slip_ticks))
             return lots, lots * per_lot
         risk_cash = self.equity_start * (self.risk_pct / 100.0)
+        slip_ticks = self.slippage_ticks * self.cost_multiplier
         if rate is not None:
             size = position_size(self.spec, risk_cash, entry, stop, fee_per_lot,
-                                 self.slippage_ticks, rate)
+                                 slip_ticks, rate)
         else:
             size = position_size(self.spec, risk_cash, entry, stop, fee_per_lot,
-                                 self.slippage_ticks)
+                                 slip_ticks)
         if size.below_min_lot:
             return None
         return float(size.lots), float(size.actual_risk)
@@ -288,9 +383,12 @@ class Backtester:
             self._options_note(),
         ]
         study_only = ((not self.default_options) or self.strategy != "ALL"
-                      or bool(self.strategy_overrides))
+                      or bool(self.strategy_overrides) or self.study_only_cost)
         if not self.default_options:
             notes.append("Custom execution options are used. This run does not update the VALIDATED gate.")
+        if self.study_only_cost:
+            notes.append(f"Cost stress run: spread, slippage and commission x{self.cost_multiplier:g}. "
+                         "This run is study only and does not update the VALIDATED gate.")
         if self.strategy_overrides:
             notes.append("Strategy parameter overrides are used. This run is study only "
                          "and does not update the VALIDATED gate.")
@@ -328,7 +426,7 @@ class Backtester:
             m5["time"] = pd.to_datetime(m5["time"], utc=True)
             m5 = enrich(m5, self.cfg.indicators)
 
-        spread = self.spread_ticks * self.spec.tick_size
+        spread = self.spread_ticks * self.spec.tick_size * self.cost_multiplier
         trades: list[Trade] = []
         position: dict | None = None
         pending: dict | None = None
@@ -360,6 +458,8 @@ class Backtester:
                 if self.strategy != "ALL":
                     allowed = set(self.strategy)
                     sigs = [sig for sig in sigs if sig.strategy in allowed]
+                else:
+                    sigs = filter_enabled_signals(sigs, self._strategy_cfg)
                 for sig in sigs:
                     if not self._signal_allowed(sig, h1, i):
                         continue
@@ -397,21 +497,31 @@ class Backtester:
         out_gate = [t for t in out_trades if not is_end_of_data(t)]
         first_bar = h1["time"].iloc[0]
         last_bar = h1["time"].iloc[-1]
+        resamples = int(self.cfg.backtest.get("bootstrap_resamples", 5000))
+        holdout_years = float(self.cfg.backtest.get("d_holdout_years", 2.0) or 2.0)
+        d_split = d_holdout_split(
+            trades, first_bar, last_bar, resamples=resamples, years=holdout_years,
+            in_sample_fraction=float(self.cfg.backtest["in_sample_fraction"]),
+        )
+        settings_hash = strategy_settings_hash(self.cfg)
         evidence = {
             "bars": int(n),
             "first_bar": first_bar.isoformat(),
             "last_bar": last_bar.isoformat(),
             "split_time": split_time.isoformat(),
+            "holdout_start": d_split.get("holdout_start"),
             "years": round((last_bar - first_bar).days / 365.25, 2),
             "run_seconds": round(time.perf_counter() - started, 2),
             "run_at": now_utc().isoformat(),
             "strategy": self.strategy,
+            "strategy_settings_hash": settings_hash,
             "options": dict(self.options),
             "costs": {
                 "spread_ticks": self.spread_ticks,
                 "slippage_ticks": self.slippage_ticks,
                 "commission_mode": self.options["commission_mode"],
                 "commission_value": self.options["commission_value"],
+                "cost_multiplier": self.cost_multiplier,
             },
             "in_sample_fraction": float(self.cfg.backtest["in_sample_fraction"]),
             "study_only": bool(study_only),
@@ -423,9 +533,9 @@ class Backtester:
             out_of_sample=compute_stats(out_gate, self.equity_start).to_dict(),
             notes=notes, equity_start=self.equity_start,
             options=dict(self.options), custom_options=not self.default_options,
-            study_only=study_only, evidence=evidence,
+            study_only=study_only, evidence=evidence, d_holdout=d_split,
         )
-        res.validation = self._validation(out_trades, evidence)
+        res.validation = self._validation(out_trades, evidence, d_split)
         if study_only:
             # Custom options or a single-strategy study run do not update the
             # saved gate. Label the result as study only so it is never read as
@@ -467,7 +577,8 @@ class Backtester:
         }).dropna(subset=["open", "high", "low", "close"]).reset_index()
         return out
 
-    def _validation(self, out_trades: list[Trade], evidence: dict | None = None) -> dict:
+    def _validation(self, out_trades: list[Trade], evidence: dict | None = None,
+                    d_holdout: dict | None = None) -> dict:
         gate_trades = [t for t in out_trades if not is_end_of_data(t)]
         excluded = len(out_trades) - len(gate_trades)
         stats = compute_stats(gate_trades)
@@ -520,6 +631,9 @@ class Backtester:
             },
             "checks": checks,
             "evidence": evidence,
+            "strategy_settings_hash": ((evidence or {}).get("strategy_settings_hash")
+                                       or strategy_settings_hash(self.cfg)),
+            "d_holdout": d_holdout or {},
             "note": ("Out-of-sample results meet the gate." if ok else
                      "Out-of-sample results do not meet the gate, so this symbol is WATCH ONLY."),
         }
@@ -547,7 +661,7 @@ class Backtester:
             return None
         next_bar = h1.iloc[entry_idx]
         atr_v = sig.atr
-        slip = self.slippage_ticks * self.spec.tick_size
+        slip = self.slippage_ticks * self.spec.tick_size * self.cost_multiplier
         if sig.direction == "BUY":
             entry = float(next_bar["open"]) + spread / 2 + slip
             if entry - sig.entry > float(self.cfg.strategy["filters"]["max_chase_atr"]) * atr_v:
@@ -564,7 +678,7 @@ class Backtester:
     def _try_pending(self, pending: dict, bar: pd.Series, spread: float) -> float | None:
         sig = pending["signal"]
         level = pending["price"]
-        slip = self.slippage_ticks * self.spec.tick_size
+        slip = self.slippage_ticks * self.spec.tick_size * self.cost_multiplier
         high, low, open_ = float(bar["high"]), float(bar["low"]), float(bar["open"])
         buy = sig.direction == "BUY"
         if self.options["entry_order"] == "limit":
@@ -591,7 +705,7 @@ class Backtester:
         if sizing is None:
             return None
         lots, risk_cash = sizing
-        slip = self.slippage_ticks * self.spec.tick_size
+        slip = self.slippage_ticks * self.spec.tick_size * self.cost_multiplier
         risk_per_unit = abs(entry - stop)
         rate = self._rate_at(when) if self.spec.tick_value_mode == "cross" else None
         tp1 = entry + (sig.tp1 - sig.entry) if sig.tp1 is not None else None

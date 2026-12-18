@@ -35,6 +35,7 @@ risk:
 
 strategy:
   trend_pullback:
+    enabled: true
     pullback_lookback: 6
     rsi_pullback: 45
     trigger_rsi: 50
@@ -43,6 +44,7 @@ strategy:
     tp2_r: 3.0
     min_adx: 0        # 0 = off; research option to require more trend strength
   breakout_retest:
+    enabled: false
     level_lookback: 20
     breakout_atr: 0.25
     retest_window: 8
@@ -55,6 +57,7 @@ strategy:
     min_adx: 0        # 0 = off; research option to require more trend strength
     require_h4_trend: false   # false = H4 must only not oppose the breakout
   range_reversion:
+    enabled: false
     rsi_low: 35
     rsi_high: 65
     stop_atr_buffer: 0.5
@@ -88,6 +91,8 @@ backtest:
   monte_carlo_runs: 10000
   mc_risk_levels: [0.25, 0.5, 1.0]
   bootstrap_resamples: 5000
+  d_holdout_years: 2
+  cost_stress_multiplier: 1.5
   max_crypto_candles: 200000
 
 predict:

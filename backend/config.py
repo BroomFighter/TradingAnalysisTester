@@ -1,6 +1,8 @@
 """Typed loaders for config.yaml, symbols.yaml, profiles.yaml, x_sources.yaml."""
 from __future__ import annotations
 
+import hashlib
+import json
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -148,10 +150,18 @@ def load_config(root: Path = ROOT) -> AppConfig:
     return AppConfig(raw=raw, symbols=symbols, firms=firms, x_sources=x_sources, env=env)
 
 
+def strategy_settings_hash(cfg) -> str:
+    """Stable SHA-256 hash of every setting under the strategy section."""
+    raw = getattr(cfg, "raw", cfg) or {}
+    strategy = raw.get("strategy") or {}
+    payload = json.dumps(strategy, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 def update_symbol_costs(symbol: str, spread_ticks: int, slippage_ticks: int,
                         commission_mode: str, commission_value: float,
-                        root: Path = ROOT) -> dict:
-    """Save real per-symbol costs to symbols.yaml and mark them verified by the user."""
+                        verified: bool = False, root: Path = ROOT) -> dict:
+    """Save per-symbol costs to symbols.yaml. The user sets verified themselves."""
     if commission_mode not in {"per_lot", "percent", "fixed"}:
         raise ValueError("commission_mode must be per_lot, percent or fixed")
     if spread_ticks < 0 or slippage_ticks < 0 or commission_value < 0:
@@ -169,7 +179,7 @@ def update_symbol_costs(symbol: str, spread_ticks: int, slippage_ticks: int,
     target["slippage_ticks"] = int(slippage_ticks)
     target["commission_mode"] = commission_mode
     target["commission_value"] = float(commission_value)
-    target["costs_verified"] = True
+    target["costs_verified"] = bool(verified)
     with path.open("w", encoding="utf-8") as fh:
         yaml.safe_dump(data, fh, sort_keys=False, allow_unicode=True)
     return target

@@ -247,6 +247,83 @@ export default function Validation({
         </p>
       </Card>
 
+      <Card title="Strategy D: holdout and costs x1.5 stress run">
+        <p className="hint">
+          The most recent 2 years for strategy D are a holdout, never used for tuning. In-sample
+          is the oldest 70% before the holdout and out-of-sample is the rest before it. The 95%
+          range is the bootstrap range of average R. The stress run repeats the gate with spread,
+          slippage and commission multiplied by 1.5 and checks whether D still has positive
+          expectancy after costs.
+        </p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th><th>In-sample</th><th>Out-of-sample</th><th>Holdout (last 2y)</th>
+                <th>Holdout window</th><th>D survives costs x1.5</th><th>D after stress</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(data.symbols || []).map((r: Json) => {
+                const dh = r.d_holdout || r.gate?.d_holdout || {};
+                const stress = r.stress || r.gate?.stress || {};
+                const segCell = (seg: Json | undefined) => {
+                  if (!seg) return <td>—</td>;
+                  const boot = seg.bootstrap || {};
+                  return (
+                    <td className="small">
+                      <b>{seg.trades ?? 0}</b> trades · {Number(seg.expectancy_r ?? 0).toFixed(2)}R
+                      <div className="muted">
+                        95% {Number(boot.low ?? 0).toFixed(2)}R to {Number(boot.high ?? 0).toFixed(2)}R
+                      </div>
+                      <div className="muted">
+                        PF {Number(seg.profit_factor ?? 0).toFixed(2)} · win {Number((seg.win_rate || 0) * 100).toFixed(1)}%
+                      </div>
+                    </td>
+                  );
+                };
+                const after = stress.d_after || {};
+                const aboot = after.bootstrap || {};
+                return (
+                  <tr key={`d-${r.symbol}`}>
+                    <td><b>{r.symbol}</b></td>
+                    {segCell(dh.in_sample)}
+                    {segCell(dh.out_of_sample)}
+                    {segCell(dh.holdout)}
+                    <td className="small">
+                      {dh.available && dh.holdout_start
+                        ? `${String(dh.holdout_start).slice(0, 10)} to ${String(dh.last_bar || "").slice(0, 10)}`
+                        : dh.reason || "Not available"}
+                    </td>
+                    <td>
+                      {stress.d_survives === undefined ? (
+                        <Badge text="NO RUN" tone="muted" />
+                      ) : (
+                        <Badge text={stress.d_survives ? "SURVIVES" : "FAILS"} tone={stress.d_survives ? "ok" : "warn"} />
+                      )}
+                      {stress.cost_multiplier && (
+                        <div className="muted small">costs x{stress.cost_multiplier}</div>
+                      )}
+                    </td>
+                    <td className="small">
+                      {stress.d_after ? (
+                        <>
+                          {Number(after.expectancy_r ?? 0).toFixed(2)}R · PF {Number(after.profit_factor ?? 0).toFixed(2)}
+                          <div className="muted">
+                            95% {Number(aboot.low ?? 0).toFixed(2)}R to {Number(aboot.high ?? 0).toFixed(2)}R
+                          </div>
+                          <div className="muted">{after.trades ?? 0} D trades</div>
+                        </>
+                      ) : "—"}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+
       <Card title="Pooled validation by market group (POOLED)">
         <p className="hint">
           POOLED combines the out-of-sample trades of all symbols in one market group and applies

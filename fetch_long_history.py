@@ -22,7 +22,8 @@ import httpx
 import pandas as pd
 
 from backend.config import load_config
-from backend.data.dukascopy import BASE, HEADERS, MAX_YEARS, decode_bi5
+from backend.data.dukascopy import (BASE, HEADERS, MAX_YEARS, decode_bi5,
+                                   dukascopy_digits)
 from backend.data.registry import DataRegistry
 from backend.data.store import CandleStore
 from backend.timeutil import now_utc
@@ -35,24 +36,24 @@ async def _download_one(client: httpx.AsyncClient, sem: asyncio.Semaphore,
     if path.exists() and path.stat().st_size > 0:
         return path.read_bytes()
     async with sem:
-        for attempt in range(6):
+        for attempt in range(8):
             try:
                 resp = await client.get(url, headers=HEADERS)
                 if resp.status_code == 404:
                     return None
                 if resp.status_code in {429, 503, 502, 504}:
-                    await asyncio.sleep(2.0 * (attempt + 1))
+                    await asyncio.sleep(min(30.0, 3.0 * (attempt + 1)))
                     continue
                 if resp.status_code >= 400:
                     errors.append(f"{url}: HTTP {resp.status_code}")
-                    await asyncio.sleep(2.0 + attempt)
+                    await asyncio.sleep(3.0 + attempt)
                     continue
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(resp.content)
                 return resp.content
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"{url}: {type(exc).__name__}")
-                await asyncio.sleep(2.0 + attempt)
+                await asyncio.sleep(min(20.0, 3.0 + attempt))
     errors.append(f"{url}: gave up after retries")
     return None
 
@@ -72,7 +73,7 @@ async def fetch_dukascopy_h1(spec, tf: str = "H1") -> tuple[pd.DataFrame, list[s
         cursor = date(cursor.year + (1 if cursor.month == 12 else 0),
                       1 if cursor.month == 12 else cursor.month + 1, 1)
     frames: list[pd.DataFrame] = []
-    sem = asyncio.Semaphore(4)
+    sem = asyncio.Semaphore(3)
     async with httpx.AsyncClient(timeout=30.0, follow_redirects=True) as client:
         async def one(start: date):
             tag = f"{spec.name}_{start.year}_{start.month:02d}_{tf}.bi5"
@@ -83,7 +84,7 @@ async def fetch_dukascopy_h1(spec, tf: str = "H1") -> tuple[pd.DataFrame, list[s
             if not raw:
                 return None
             try:
-                data = decode_bi5(raw, start, spec.digits, 3600,
+                data = decode_bi5(raw, start, dukascopy_digits(spec), 3600,
                                   base=pd.Timestamp(start.year, start.month, 1, tz="UTC"))
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"{spec.name} {start}: decode {exc}")

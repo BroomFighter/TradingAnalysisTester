@@ -26,6 +26,7 @@ export const api = {
     request<T>(path, { method: "POST", body: JSON.stringify(body) }),
   put: <T = Json>(path: string, body: Json = {}) =>
     request<T>(path, { method: "PUT", body: JSON.stringify(body) }),
+  del: <T = Json>(path: string) => request<T>(path, { method: "DELETE" }),
 };
 
 export function fmt(value: number | null | undefined, digits = 2): string {
